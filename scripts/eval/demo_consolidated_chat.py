@@ -13,8 +13,8 @@ from types import ModuleType
 from unittest.mock import patch
 
 from rag import cli, consolidated_chat
-from rag.config import ROOT, get_settings
-from rag.live import load_snapshot
+from rag.core.config import ROOT, get_settings
+from rag.legacy.live import load_snapshot
 
 QUESTIONS = [
     "Oi",

@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from rag.config import ROOT
+from rag.core.config import ROOT
 from rag.consolidated import CHUNK_RECIPE_V3, chunk_for
 
 sys.path.insert(0, str(ROOT / "scripts"))

@@ -14,10 +14,10 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from rag.answer import SYSTEM, synthesize
-from rag.config import ROOT, get_settings
 from rag.consolidated import ConsolidatedRelease, load_chunks, open_index, search
-from rag.providers import google_chat, google_embeddings, invoke_with_retry
+from rag.consolidated.answer import SYSTEM, synthesize
+from rag.core.config import ROOT, get_settings
+from rag.core.providers import google_chat, google_embeddings, invoke_with_retry
 
 STRATEGIES = ("exact", "lexical", "vector", "hybrid")
 MODES = ("llm_only", "lexical_documental", "lexical_llm", "best_llm")
@@ -137,7 +137,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     )
     store = None
     if needs_vector:
-        from rag.providers import CachedQueryEmbeddings
+        from rag.core.providers import CachedQueryEmbeddings
 
         embeddings = CachedQueryEmbeddings(
             google_embeddings(settings.rag_embedding_model, settings.google_api_keys)

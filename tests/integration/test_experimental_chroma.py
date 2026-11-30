@@ -4,7 +4,7 @@ from typing import Any
 import pytest
 from langchain_core.embeddings import DeterministicFakeEmbedding
 
-from rag.experimental import Corpus, Retriever, build_index, open_index, vector_store
+from rag.legacy.experimental import Corpus, Retriever, build_index, open_index, vector_store
 
 
 class CountingEmbeddings(DeterministicFakeEmbedding):

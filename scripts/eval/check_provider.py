@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 
-from rag.config import ROOT, get_settings
-from rag.providers import google_embeddings
+from rag.core.config import ROOT, get_settings
+from rag.core.providers import google_embeddings
 
 
 def main() -> int:
@@ -17,7 +17,7 @@ def main() -> int:
     try:
         provider = google_embeddings(settings.rag_embedding_model, settings.google_api_keys)
         if args.index:
-            from rag.experimental import Corpus, build_index
+            from rag.legacy.experimental import Corpus, build_index
 
             corpus = Corpus.load(
                 ROOT / "data/corpus/experimental", ROOT / "data/raw/complementares/chunks.jsonl"

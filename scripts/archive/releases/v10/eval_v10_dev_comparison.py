@@ -10,9 +10,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from rag.config import ROOT
+from rag.core.config import ROOT
 from rag.consolidated import ConsolidatedRelease, load_chunks, normalize, search
-from rag.normalization import fold
+from rag.core.normalization import fold
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from scripts.archive.releases.v10 import approve_v10_release  # noqa: E402

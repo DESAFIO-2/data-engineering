@@ -24,7 +24,6 @@ TREES = {
     "data/corpus": {".json", ".jsonl"},
     "data/releases": {".json", ".jsonl"},
     "data/curation": {".json", ".jsonl"},
-    "guia": {".md"},
     "evals/datasets": {".json", ".jsonl"},
     "evals/results": {".json", ".jsonl", ".csv", ".md"},
 }

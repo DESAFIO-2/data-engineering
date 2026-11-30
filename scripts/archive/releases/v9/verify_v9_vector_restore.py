@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from langchain_chroma import Chroma
 
-from rag.config import ROOT
+from rag.core.config import ROOT
 from rag.consolidated import ConsolidatedRelease, index_location, load_chunks, open_index
 
 

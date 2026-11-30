@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from rag.curation import export_review, publish  # noqa: E402
+from rag.core.curation import export_review, publish  # noqa: E402
 
 
 def main() -> None:

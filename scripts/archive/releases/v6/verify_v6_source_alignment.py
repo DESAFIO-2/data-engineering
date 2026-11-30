@@ -18,7 +18,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "src"))
 
-from rag.table_extract import reme_rows, rename_rows  # type: ignore[import-untyped]  # noqa: E402
+from rag.core.table_extract import reme_rows, rename_rows  # type: ignore[import-untyped]  # noqa: E402
 
 RELEASE = ROOT / "data/releases/corpus-consolidado-v6-auditado-2026-11-11"
 SOURCE_PATHS = {

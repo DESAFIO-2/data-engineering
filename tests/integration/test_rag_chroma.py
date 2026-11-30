@@ -2,10 +2,10 @@ from pathlib import Path
 
 from langchain_core.embeddings import DeterministicFakeEmbedding
 
-from rag.evaluate import evaluate_retrieval
-from rag.release import Release
-from rag.retrieval import retrieve
-from rag.vector import build_index, open_index
+from rag.legacy.evaluate import evaluate_retrieval
+from rag.legacy.release import Release
+from rag.legacy.retrieval import retrieve
+from rag.legacy.vector import build_index, open_index
 
 RELEASE = Path(__file__).resolve().parents[2] / "data/releases/rag-lote-1-aprovado-2026-11-05"
 

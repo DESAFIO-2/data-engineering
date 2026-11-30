@@ -7,7 +7,6 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from rag.config import ROOT
 from rag.consolidated import (
     ConsolidatedRelease,
     ingredient_key,
@@ -15,6 +14,7 @@ from rag.consolidated import (
     normalize,
     search,
 )
+from rag.core.config import ROOT
 
 RELEASE_DIR = ROOT / "data/releases/corpus-consolidado-v9-aprovado-2026-11-12"
 CHUNKS_DIR = ROOT / "data/derived/chunks/corpus-consolidado-v9-aprovado-2026-11-12"

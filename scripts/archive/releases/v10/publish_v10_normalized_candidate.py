@@ -22,7 +22,7 @@ from rag.consolidated import (
     CHUNK_RECIPE_V3,
     chunk_for,
 )
-from rag.normalization import (
+from rag.core.normalization import (
     identity_key,
     load_vocabulary,
     normalize_occurrence,

@@ -8,8 +8,8 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from rag.config import ROOT
-from rag.metrics import text_metrics
+from rag.core.config import ROOT
+from rag.core.metrics import text_metrics
 
 _DEFAULT_EVIDENCIAS = (
     ROOT / "data/releases/corpus-consolidado-v9-aprovado-2026-11-12/evidencias.jsonl"

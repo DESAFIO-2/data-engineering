@@ -21,7 +21,9 @@ class FileBronzeStorage(BronzeStore):
     def save(
         self, source_name: str, payload: Any, metadata: dict[str, Any] | None = None
     ) -> tuple[str, bool]:
-        encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str).encode()
+        encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str).encode(
+            "utf-8"
+        )
         digest = sha256(encoded).hexdigest()
         now = datetime.now(UTC)
         path = (
@@ -47,6 +49,7 @@ class FileBronzeStorage(BronzeStore):
                     },
                     ensure_ascii=False,
                     sort_keys=True,
-                )
+                ),
+                encoding="utf-8",
             )
         return digest, duplicate

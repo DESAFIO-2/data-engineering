@@ -18,7 +18,6 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any, TextIO
 
-from rag.config import ROOT, get_settings
 from rag.consolidated import (
     ConsolidatedRelease,
     index_location,
@@ -28,7 +27,8 @@ from rag.consolidated import (
     open_index,
     search,
 )
-from rag.providers import error_detail, google_embeddings
+from rag.core.config import ROOT, get_settings
+from rag.core.providers import error_detail, google_embeddings
 
 REQUIRED_STRATEGIES: tuple[str, ...] = ("exact", "lexical", "vector", "hybrid")
 VALID_STRATEGIES: frozenset[str] = frozenset(REQUIRED_STRATEGIES)

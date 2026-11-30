@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from rag.normalization import build_ingredient_map
+from rag.core.normalization import build_ingredient_map
 
 ROOT = Path(__file__).resolve().parents[4]
 SOURCE = ROOT / "data/releases/corpus-consolidado-v9-aprovado-2026-11-12"
