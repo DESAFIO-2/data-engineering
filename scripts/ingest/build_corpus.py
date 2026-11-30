@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from rag.corpus import build_corpus  # noqa: E402
+from rag.core.corpus import build_corpus  # noqa: E402
 
 
 def main() -> None:

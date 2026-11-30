@@ -8,10 +8,10 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from rag.benchmark import dataset_hash, read_jsonl, validate_cases
-from rag.config import ROOT
-from rag.experimental import Corpus
-from rag.retrieval import normalize
+from rag.core.config import ROOT
+from rag.legacy.benchmark import dataset_hash, read_jsonl, validate_cases
+from rag.legacy.experimental import Corpus
+from rag.legacy.retrieval import normalize
 
 
 def build(corpus: Corpus, supplement: list[dict[str, Any]]) -> list[dict[str, Any]]:

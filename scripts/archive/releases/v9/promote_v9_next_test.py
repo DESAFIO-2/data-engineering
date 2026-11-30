@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from scripts.archive.releases.v9.prepare_v9_next_test_candidate import presentation_for_review  # noqa: E402
 
 from rag.consolidated import ConsolidatedRelease, jsonl_bytes  # noqa: E402
-from rag.consolidated_evaluation import _preflight  # noqa: E402
+from rag.consolidated.evaluation import _preflight  # noqa: E402
 
 DEV = ROOT / "evals/datasets/consolidated_v9_reviewed.jsonl"
 CANDIDATE = ROOT / "evals/datasets/consolidated_v9_next_test_candidate_unreviewed.jsonl"

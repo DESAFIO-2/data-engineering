@@ -6,8 +6,8 @@ import json
 from datetime import UTC, datetime
 
 from ingestion.infosaude_live import UBS_URL, InfoSaudeLiveClient
-from rag.config import ROOT
 from rag.consolidated import ConsolidatedRelease, ingredient_key, normalize
+from rag.core.config import ROOT
 
 
 def main() -> None:

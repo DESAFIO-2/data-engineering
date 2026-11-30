@@ -43,8 +43,8 @@ async def run(args):
     )
     from ragas.run_config import RunConfig
 
-    from rag.config import get_settings
-    from rag.providers import error_detail
+    from rag.core.config import get_settings
+    from rag.core.providers import error_detail
 
     settings = get_settings()
     source = ROOT / args.source

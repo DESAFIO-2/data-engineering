@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from rag.normalization import (
+from rag.core.normalization import (
     fold,
     identity_key,
     load_vocabulary,

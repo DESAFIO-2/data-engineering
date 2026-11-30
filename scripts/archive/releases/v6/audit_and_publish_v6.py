@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "src"))
 
 from rag.consolidated import CHUNK_RECIPE, ConsolidatedRelease, chunk_for, load_chunks  # noqa: E402
-from rag.table_extract import reme_rows, rename_rows  # noqa: E402
+from rag.core.table_extract import reme_rows, rename_rows  # noqa: E402
 
 V5_DIR = ROOT / "data/releases/corpus-consolidado-v5-aprovado-2026-11-10"
 V6_NAME = "corpus-consolidado-v6-auditado-2026-11-11"
