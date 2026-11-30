@@ -1,0 +1,21 @@
+{
+  "project": "RemedIA",
+  "generated_at_utc": "2026-11-30T00:54:10.494297+00:00",
+  "bronze_raw_chunks": 108,
+  "bronze_raw_chars": 152015,
+  "bronze_estimated_tokens": 38004,
+  "silver_parent_sections": 37,
+  "silver_active_child_chunks": 118,
+  "silver_clean_body_chars": 85120,
+  "silver_with_contextual_header_chars": 111624,
+  "silver_estimated_tokens": 27906,
+  "chars_removed": 66895,
+  "token_reduction_pct_body": 44.01,
+  "token_reduction_pct_with_headers": 26.57,
+  "cleaning_rules_applied": [
+    "Remoção de menu lateral Liferay ('ONCOLOGIA / Farmácias Vivas...') em C02, C03 e C04",
+    "Filtragem de tabelas financeiras de reembolso B2B (Anexo II) e artigos de punição a CNPJ em C17 (~55 mil chars removidos)",
+    "Correção de mojibake ('n\\ufffdo' -> 'não') e remoção de seção burocrática interna de autorizador SIA/SUS em C16",
+    "Exclusão automática do formulário PDF em branco com extração desordenada (C10-S01) e suspensão preventiva de C06-Q06"
+  ]
+}

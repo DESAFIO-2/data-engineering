@@ -1,0 +1,199 @@
+{
+  "project": "RemedIA",
+  "checked_at_utc": "2026-11-29T02:52:12.057522+00:00",
+  "mode": "local_bronze_verification",
+  "total_sources": 17,
+  "unchanged_count": 17,
+  "changed_count": 0,
+  "missing_count": 0,
+  "has_drift": false,
+  "sources": [
+    {
+      "source_id": "C01",
+      "title": "Farmácia Popular: acesso e representação",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "4730f38c6179f6f5db49adf2ccd2ca51f1075bd98ba75d1fe2184cb4fb4c1dd9",
+      "observed_text_sha256": "4730f38c6179f6f5db49adf2ccd2ca51f1075bd98ba75d1fe2184cb4fb4c1dd9",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C02",
+      "title": "Farmácias das Unidades Básicas de Saúde",
+      "url": "https://www.saude.df.gov.br/farmacias-unidade-basica-de-saude/",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "7c52b296c8bea11b53397fba468b3dc2bb7f7eebf45441f2d1daa5eed7bc42cd",
+      "observed_text_sha256": "7c52b296c8bea11b53397fba468b3dc2bb7f7eebf45441f2d1daa5eed7bc42cd",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C03",
+      "title": "Farmácias da atenção secundária",
+      "url": "https://www.saude.df.gov.br/farmacias-atencao-secundaria/",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "198e099268bd61e7ac23596ba7cf416bb8aaa9ff74828c4a8bfef72b86c0ad4d",
+      "observed_text_sha256": "198e099268bd61e7ac23596ba7cf416bb8aaa9ff74828c4a8bfef72b86c0ad4d",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C04",
+      "title": "Componente especializado no DF",
+      "url": "https://www.saude.df.gov.br/componente-especializado/",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "da5754c22b2afb202b85fe90efae496fc49084b3317b6afa80acd8cc5244e632",
+      "observed_text_sha256": "da5754c22b2afb202b85fe90efae496fc49084b3317b6afa80acd8cc5244e632",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C05",
+      "title": "CEAF: telecuidado farmacêutico",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/daf/ceaf/telecuidado-farmaceutico",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "fbc0e6e6fc59d83a51f9f8cb312b1507a73d3aca6461dc588a501c28de7e9393",
+      "observed_text_sha256": "fbc0e6e6fc59d83a51f9f8cb312b1507a73d3aca6461dc588a501c28de7e9393",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C06",
+      "title": "Farmácias ambulatoriais: orientações de acesso",
+      "url": "https://info.saude.df.gov.br/saude-do-cidadao/painel-infosaude-farmacias-ambulatoriais/",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "79d35104fe0ce256dae7e5f6f9dd6d3bac0e13a7b482dda2d875c2d34fc3237b",
+      "observed_text_sha256": "79d35104fe0ce256dae7e5f6f9dd6d3bac0e13a7b482dda2d875c2d34fc3237b",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C07",
+      "title": "Farmácias de alto custo: cadastro e retirada",
+      "url": "https://info.saude.df.gov.br/saude-do-cidadao/painel-infosaude-farmacias-de-alto-custo/",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "d4b27d8a9c1237b9825d43ab707021a4665d2cbdef0231a68627749d766d7ef8",
+      "observed_text_sha256": "d4b27d8a9c1237b9825d43ab707021a4665d2cbdef0231a68627749d766d7ef8",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C08",
+      "title": "CEAF: etapas para acesso aos medicamentos",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/daf/ceaf",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "06a04c7eadd6aed18cda94b72b33bcdf1f0cfce28b89653af752acfcd26297ee",
+      "observed_text_sha256": "06a04c7eadd6aed18cda94b72b33bcdf1f0cfce28b89653af752acfcd26297ee",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C09",
+      "title": "CEAF: perguntas frequentes",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/daf/ceaf/faq",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "ffc7545f31f5248cfcf54aba689cffefc12582cf10829553155f9b12a72d5c97",
+      "observed_text_sha256": "ffc7545f31f5248cfcf54aba689cffefc12582cf10829553155f9b12a72d5c97",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C10",
+      "title": "Laudo para solicitação, avaliação e autorização de medicamentos (LME)",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/daf/publicacoes/lme.pdf",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "12676dabea385603295de6e55c22397d781d83b216801ed54924721f04631888",
+      "observed_text_sha256": "12676dabea385603295de6e55c22397d781d83b216801ed54924721f04631888",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C11",
+      "title": "CEAF: da incorporação à disponibilização",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/daf/ceaf/inclusao-de-medicamentos",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "5f477f09aad7c2330da0a16434c45087c38bdf98a9c89db9fb99e17636e6ce51",
+      "observed_text_sha256": "5f477f09aad7c2330da0a16434c45087c38bdf98a9c89db9fb99e17636e6ce51",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C12",
+      "title": "CEAF: regulamentação e financiamento",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/daf/ceaf/regulamentacao-e-financiamento",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "70b3236ecda518fae913f279355ad2de32f659ec3a1808c31bcdd14335437a39",
+      "observed_text_sha256": "70b3236ecda518fae913f279355ad2de32f659ec3a1808c31bcdd14335437a39",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C13",
+      "title": "Componente Básico da Assistência Farmacêutica",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/daf/cbaf",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "bfc475fdab699cb87aed136be2266c33b55bd3838109308f575371a842213834",
+      "observed_text_sha256": "bfc475fdab699cb87aed136be2266c33b55bd3838109308f575371a842213834",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C14",
+      "title": "Componente Estratégico da Assistência Farmacêutica",
+      "url": "https://www.gov.br/saude/pt-br/composicao/sectics/daf/cesaf",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "850cc89afc73a78012f61cbfeb628a8422552c53ff9eb00c9980779abbff7e6e",
+      "observed_text_sha256": "850cc89afc73a78012f61cbfeb628a8422552c53ff9eb00c9980779abbff7e6e",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C15",
+      "title": "Medicamentos da atenção básica e estratégicos: consulta ao elenco",
+      "url": "https://www.gov.br/saude/pt-br/acesso-a-informacao/faq/assistencia-farmaceutica/quais-sao-os-medicamentos-da",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "60ff47e18e2a6f13e160d4b589e0eea81972a6906b3c444c3b8eaa3e0039eec5",
+      "observed_text_sha256": "60ff47e18e2a6f13e160d4b589e0eea81972a6906b3c444c3b8eaa3e0039eec5",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C16",
+      "title": "Portaria 13/2020: formulário LME e instruções de preenchimento",
+      "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2020/prt0013_08_01_2020.html",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "f97316eab3bf19c4c093a90f129aad1fe29aab6e34266a471515ebf7510a8416",
+      "observed_text_sha256": "f97316eab3bf19c4c093a90f129aad1fe29aab6e34266a471515ebf7510a8416",
+      "review_status": "pending"
+    },
+    {
+      "source_id": "C17",
+      "title": "Portaria GM/MS 12.091/2026: regras do Farmácia Popular",
+      "url": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2026/prt12091_24_09_2026_rep.html",
+      "drift_status": "unchanged",
+      "raw_sha256_ok": true,
+      "text_sha256_ok": true,
+      "manifest_text_sha256": "49909e1d0e6e83d4de6191c889d570c13560c16ca02d0ec5c0129f0c9740156c",
+      "observed_text_sha256": "49909e1d0e6e83d4de6191c889d570c13560c16ca02d0ec5c0129f0c9740156c",
+      "review_status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Docker Compose Standalone — Apache Airflow 3 para RemedIA (engenharia-dados)
+# Executa a DAG `remedia_complementary_sources_medallion` com as dependências do projeto instaladas.
+
+services:
+  airflow-standalone:
+    build:
+      context: ../..
+      dockerfile: infra/airflow/Dockerfile.airflow
+    image: remedia-airflow:3.0.0-py312
+    container_name: remedia-airflow-standalone
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: ../../.env
+        required: false
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: "/opt/airflow/repo/dags"
+      PYTHONPATH: "/opt/airflow/repo:/opt/airflow/repo/src"
+      ANONYMIZED_TELEMETRY: "False"
+    volumes:
+      - ../../:/opt/airflow/repo
+      - airflow_home:/opt/airflow
+    restart: unless-stopped
+
+volumes:
+  airflow_home:

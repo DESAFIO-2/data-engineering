@@ -1,0 +1,42 @@
+{
+  "project": "RemedIA",
+  "release_version": "corpus-consolidado-v10-aprovado-2026-11-17",
+  "fingerprint": "7e93955247de1ded77121a00bf1b14c320d782cf21c4d9e9464d4e8f3e24d179",
+  "generated_at_utc": "2026-11-30T02:51:16Z",
+  "reviewer": "Jhiovana",
+  "review_reference": "docs\\reports\\v10\\revisao-v10-normalizada-jhiovana.md",
+  "counts": {
+    "catalog_entries": 1727,
+    "occurrences": 2114,
+    "evidence": 2114,
+    "exclusions": 1,
+    "exact_presentations": 1648,
+    "partial_presentations": 79,
+    "normalized_entries": 1727
+  },
+  "sources": {
+    "F01": {
+      "pages": 267,
+      "path": "raw/F01-rename/rename-2024-2ed.pdf",
+      "sha256": "a991dd0934774854dbe087a259a484c21fdf70ad2d27f4af5ba5a5c51a2a15bc"
+    },
+    "F03": {
+      "pages": 98,
+      "path": "raw/F03-reme-df/reme-df-2026-10-29.pdf",
+      "sha256": "299ff632a4e55d1dabbc953dc9c9e09f1cf6bbe2cabef8bf45fec5fbd5139fb6"
+    },
+    "F04": {
+      "pages": 1,
+      "path": "raw/F04-farmacia-popular/farmacia-popular-elenco-2026-08-31.pdf",
+      "sha256": "beb2cf59b835e94e2e016b009bd2b17f5d0375ab593db00f983211c2cfbc32b3"
+    }
+  },
+  "vector_index": {
+    "present": true,
+    "path": "data\\vectorstore\\chroma\\consolidated\\12d2ba555f94ba1a1cd08fa0\\index.json",
+    "embedding_model": "models/gemini-embedding-2",
+    "embedding_dimension": 3072,
+    "count": 2114,
+    "release_fingerprint": "7e93955247de1ded77121a00bf1b14c320d782cf21c4d9e9464d4e8f3e24d179"
+  }
+}

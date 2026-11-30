@@ -2,13 +2,13 @@
 
 **Objetivo:** consolidar a base de conhecimento, o pipeline de ingestão/curadoria, a indexação vetorial/lexical e os primeiros mecanismos de recuperação e consulta documental do **SUS Cidadão**.
 
-**Foco no roadmap:** Base de conhecimento e recuperação · **Estado:** Concluído (base evoluída em releases auditados de `v5` a `v9`).
+**Foco no roadmap:** Base de conhecimento e recuperação · **Estado:** Concluído (base evoluída em releases auditados de `v5` a `v10`).
 
 ## 1. Base de conhecimento e pipeline de dados
 
-- **Fontes principais:** F01 RENAME, F03 REME-DF e F04 Farmácia Popular, preservadas em `data/raw/` com manifestos de proveniência em `data/manifests/` e transformações em camadas (`data/bronze/`, `data/silver/`, `data/gold/`).
-- **Releases consolidados:** evolução auditada desde `corpus-consolidado-v5-aprovado-2026-11-10` até `corpus-consolidado-v9-aprovado-2026-11-12` (2.114 chunks em `data/releases/`), com controle de versão de dados via DVC ([guia DVC](../../guias/guia-dvc-drive.md)).
-- **Dados vivos (InfoSaúde-DF):** integração desacoplada dos painéis públicos UBS e CEAF para consulta sob demanda de estoque por código validado (`src/ingestion/infosaude_live.py`, `src/rag/consolidated_live.py`), sem inferir disponibilidade em tempo real.
+- **Fontes principais:** F01 RENAME, F03 REME-DF e F04 Farmácia Popular, preservadas em `data/raw/` com manifestos de proveniência em `data/manifests/`, vocabulários controlados v10 em `data/vocab/` e camadas operacionais Medallion (`data/bronze/`, `data/silver/`, `data/gold/` — ver [governança de dados](../../../data/README.md)).
+- **Releases consolidados:** evolução auditada desde `corpus-consolidado-v5-aprovado-2026-11-10` até `corpus-consolidado-v10-aprovado-2026-11-17` (2.114 evidências e chunks `one-evidence-v3` em `data/releases/` e `data/derived/chunks/`), com controle de versão de dados via DVC ([guia DVC](../../guias/guia-dvc-drive.md)).
+- **Dados vivos (InfoSaúde-DF):** integração desacoplada dos painéis públicos UBS e CEAF para consulta sob demanda de estoque por código validado (`src/ingestion/infosaude_live.py`, `src/rag/consolidated/live.py`) com persistência aditiva Bronze/Silver SQLite via `src/storage/`, sem inferir disponibilidade em tempo real.
 
 ## 2. Mecanismo de recuperação e chat documental
 

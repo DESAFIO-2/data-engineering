@@ -1,36 +1,32 @@
 # SUS Cidadão — Engenharia de Dados e RAG documental
 
-> **Release documental mais recente:** `corpus-consolidado-v9-aprovado-2026-11-12` (2.114 chunks, armazenado via **DVC** em `data/releases/corpus-consolidado-v9-aprovado-2026-11-12.dvc` — exige `uv run dvc pull`). Sem DVC, o padrão local de `.env.example` e `src/rag/config.py` aponta para `data/releases/corpus-consolidado-v5-aprovado-2026-11-10` (aprovado, 2.114 evidências diretamente no Git; o lote legado inicial `data/releases/rag-lote-1-aprovado-2026-11-05` possui apenas 18 evidências). O diretório `corpus-consolidado-v9-claritromicina-normalizada-2026-11-12` está em `pending_review` e **não** é um release aprovado. O histórico de aprovações anteriores (`v5`, `v6`, `v7`, `v8`) e suas restrições estão registrados em [docs/reports/](docs/reports). A [SPEC do RAG híbrido](docs/specs/SPEC-09-rag-hibrido-v7.md) refere-se à frente v7; a [SPEC de CEP → UBS](docs/specs/SPEC-10-cep-ubs-privacidade.md) permanece uma frente separada.
+> **Release documental mais recente:** `corpus-consolidado-v10-aprovado-2026-11-17` (2.114 evidências e chunks `one-evidence-v3` com normalização aditiva, armazenado via **DVC** junto ao índice vetorial ChromaDB — exige `uv run dvc pull`). Esse release é o padrão em `.env.example` e `src/rag/core/config.py`. Os diretórios `corpus-consolidado-v10-reconciliada-2026-11-16`, `corpus-consolidado-v10-normalizada-2026-11-17` e candidatos anteriores estão em revisão/arquivo e **não** são releases aprovados. Todos os releases consolidados (`v2`–`v10`), seus chunks derivados e as revisões pesadas (`data/curation/revisao-corpus-v*.json`) são rastreados via **DVC**; apenas o lote legado mínimo `data/releases/rag-lote-1-aprovado-2026-11-05` (18 evidências, 20 KB) permanece no Git como fixture de testes unitários sem DVC. O histórico completo de aprovações (`v5`–`v10`) está em [docs/reports/](docs/reports). A [SPEC do RAG híbrido](docs/specs/SPEC-09-rag-hibrido-v7.md) refere-se à frente v7; a [SPEC de CEP → UBS](docs/specs/SPEC-10-cep-ubs-privacidade.md) permanece uma frente separada.
 
 Projeto acadêmico (**Challenge 2 — Big Idea: Qualidade de Vida**) de engenharia de dados auditável e consulta documental no terminal, com ChromaDB, recuperação lexical/vetorial e síntese Gemini. Fontes e respostas representam versões congeladas; presença em lista não garante estoque, elegibilidade individual ou orientação clínica.
 
-## Roadmap e entregáveis por semana
+## Entregáveis deste repositório (Base de conhecimento e RAG)
 
-A documentação do projeto está organizada pelo roadmap oficial do Challenge 2 em [docs/entregaveis/](docs/entregaveis/README.md):
+Este repositório concentra os entregáveis de **engenharia de dados, base de conhecimento e RAG** do Challenge 2 em [docs/entregaveis/](docs/entregaveis/README.md):
 
 | Semana | Foco | Entregável principal | Estado | Pasta |
 |---|---|---|---|---|
-| 1 | Problema, stakeholders, riscos e métricas | Definições do projeto | Concluído | [semana-01](docs/entregaveis/semana-01/README.md) |
-| 2 | Base de conhecimento e recuperação | Primeiro mecanismo RAG | Concluído | [semana-02](docs/entregaveis/semana-02/README.md) |
-| 3 | Comparação LLM × RAG | Respostas baseadas em evidências | Revisão consolidada (44 registros) | [semana-03](docs/entregaveis/semana-03/README.md) |
-| 4 | Sistema multiagentes | Primeiro sistema multiagentes | Planejado | [semana-04](docs/entregaveis/semana-04/README.md) |
-| 5 | Multimodalidade | Agentes multimodais | Planejado | [semana-05](docs/entregaveis/semana-05/README.md) |
-| 6 | Integração completa | Aplicação funcional | Planejado | [semana-06](docs/entregaveis/semana-06/README.md) |
-| 7 | Testes e refinamento | Relatório final + apresentação | Planejado | [semana-07](docs/entregaveis/semana-07/README.md) |
+| 2 | Base de conhecimento e recuperação | Primeiro mecanismo RAG (evoluído até `v10`) | Concluído | [semana-02](docs/entregaveis/semana-02/README.md) |
+| 3 | Comparação LLM × RAG | Respostas baseadas em evidências | Concluído (revisão factual validada — 44 registros) | [semana-03](docs/entregaveis/semana-03/README.md) |
 
-## Estado atual (12/11/2026 — Semana 3)
+## Estado atual (23/11/2026 — Release v10 aprovado e arquitetura modular)
 
-- **Corpus consolidado:** `data/releases/corpus-consolidado-v9-aprovado-2026-11-12` (2.114 evidências, via DVC), cobrindo F01 RENAME, F03 REME-DF e F04 Farmácia Popular.
-- **Comparação LLM × RAG (Semana 3):** oito cenários (`exact`, `lexical`, `vector`, `hybrid` na busca; `llm_only`, `lexical_documental`, `lexical_llm`, `best_llm` na resposta) executados em desenvolvimento e no conjunto de teste congelado (11 casos), além das métricas RAGAS e métricas complementares de recuperação. **Os resultados da Semana 3 ainda não sustentam alegação de superioridade de LLM ou vetor** porque a revisão consolidada cobre 35 respostas válidas em 44 tentativas, ocorreram falhas `429` da API Gemini (`best_llm`: 5/11; `lexical_llm`: 3/11) e a amostra de teste é pequena. Detalhes em [Semana 3 — LLM × RAG na v9](docs/reports/v9/semana3-llm-rag-v9.md).
+- **Corpus consolidado ativo (`v10`):** `data/releases/corpus-consolidado-v10-aprovado-2026-11-17` (2.114 evidências, receita de chunks `one-evidence-v3`, vocabulários controlados em `data/vocab/` e índice ChromaDB `12d2ba555f94ba1a1cd08fa0`, todos via DVC), cobrindo F01 RENAME, F03 REME-DF e F04 Farmácia Popular, com vínculos UBS isolados por *fingerprint* em `data/mappings/ubs/`.
+- **Arquitetura modular e governança de dados:** pacote `src/rag/` estruturado em subpacotes (`core/`, `consolidated/`, `legacy/`, `cli/`), `scripts/` segregado por ciclo de vida (`ingest/`, `eval/`, `archive/`), persistência Medallion (`src/storage/`: Bronze JSON + Silver SQLite) conectada ao estoque vivo e artefatos pesados unificados sob DVC ([data/README.md](data/README.md)).
+- **Comparação LLM × RAG (Semana 3, base `v9`):** oito cenários (`exact`, `lexical`, `vector`, `hybrid` na busca; `llm_only`, `lexical_documental`, `lexical_llm`, `best_llm` na resposta) executados em desenvolvimento e no conjunto de teste congelado (11 casos), além das métricas RAGAS e métricas complementares de recuperação. **Os resultados da Semana 3 ainda não sustentam alegação de superioridade de LLM ou vetor** porque a revisão consolidada cobre 35 respostas válidas em 44 tentativas, ocorreram falhas `429` da API Gemini (`best_llm`: 5/11; `lexical_llm`: 3/11) e a amostra de teste é pequena. Detalhes em [Semana 3 — LLM × RAG na v9](docs/reports/v9/semana3-llm-rag-v9.md).
 
 ## Preparação e execução
 
-Na raiz do repositório (`data-engineering/`), com Python 3.12 e `uv` (veja também o [Guia de desenvolvimento e testes](docs/guias/guia-desenvolvimento-e-testes.md)):
+Na raiz do repositório (`engenharia-dados/`), com Python 3.12 e `uv` (veja também o [Guia de desenvolvimento e testes](docs/guias/guia-desenvolvimento-e-testes.md)):
 
 ```bash
 uv sync --frozen --python 3.12
 uv run python app.py --help
-# Para baixar os releases v7/v8/v9 aprovados (requer acesso OAuth ao Google Drive do DVC):
+# Para baixar releases (v2–v10), chunks, revisões pesadas e o índice vetorial v10 (requer acesso OAuth ao Google Drive do DVC):
 uv run dvc pull
 ```
 
@@ -38,22 +34,24 @@ Para indexação vetorial e geração com Gemini, configure localmente `APP_GOOG
 
 ### Consulta e chat no release consolidado
 
-Para conversar com o release aprovado `v9` após `uv run dvc pull` (ou usando `data/releases/corpus-consolidado-v5-aprovado-2026-11-10` sem DVC):
+Para conversar com o release aprovado padrão (`v10`) após `uv run dvc pull`:
 
 ```bash
-uv run python app.py chat --release data/releases/corpus-consolidado-v9-aprovado-2026-11-12
+uv run python app.py chat
+# ou explicitando a versão:
+uv run python app.py chat --release data/releases/corpus-consolidado-v10-aprovado-2026-11-17
 ```
 
 Para conversar em modo estritamente documental (sem consultar nem sincronizar InfoSaúde-DF) e com busca lexical (sem necessidade de chave ou índice vetorial):
 
 ```bash
-uv run python app.py chat --release data/releases/corpus-consolidado-v9-aprovado-2026-11-12 --documental --strategy lexical
+uv run python app.py chat --release data/releases/corpus-consolidado-v10-aprovado-2026-11-17 --documental --strategy lexical
 ```
 
-Para construir o índice vetorial ChromaDB de um release:
+Para construir (ou retomar) o índice vetorial ChromaDB de um release:
 
 ```bash
-uv run python app.py index --release data/releases/corpus-consolidado-v9-aprovado-2026-11-12
+uv run python app.py index --release data/releases/corpus-consolidado-v10-aprovado-2026-11-17
 ```
 
 O manifesto `consolidated-release-v2` seleciona o fluxo consolidado para `chat`, `ask`, `search`, `index`, `eval` e `sync-live` (também configurável por `APP_RAG_RELEASE_DIR`). Estratégias disponíveis: `exact`, `lexical`, `vector`, `hybrid` (`top_k=5` por padrão). As estratégias `vector` e `hybrid` exigem índice vetorial construído (`app.py index`); na API de busca (`search()`), a ausência de `store` gera erro explícito (sem fallback silencioso para `lexical`).
@@ -63,7 +61,8 @@ O manifesto `consolidated-release-v2` seleciona o fluxo consolidado para `chat`,
 Sem `--documental`, o chat sincroniza uma referência inicial do InfoSaúde-DF na abertura e realiza consultas sob demanda aos painéis públicos UBS e CEAF após identificação segura da apresentação (concentração, forma, sal e dispositivo validados; associações e liberação modificada não são intercambiadas automaticamente).
 
 - Presença em lista (RENAME, REME-DF, Farmácia Popular) não comprova estoque, elegibilidade individual ou orientação clínica.
-- Perguntas e CEP não são persistidos. A API de referência CEP → UBS é frente separada ([SPEC-10](docs/specs/SPEC-10-cep-ubs-privacidade.md)).
+- Cada consulta bem-sucedida ao InfoSaúde-DF grava o cache de leitura rápida em `data/gold/` e persiste de forma aditiva o payload público bruto na Bronze (`data/bronze/infosaude_live/`) e o histórico temporal validado na Silver SQLite (`data/silver/estoque.sqlite3`) via `src/storage/`.
+- Perguntas, região informada e CEP **nunca** são persistidos. A API de referência CEP → UBS é frente separada ([SPEC-10](docs/specs/SPEC-10-cep-ubs-privacidade.md)).
 - Veja a [demonstração com busca progressiva e estoque](docs/demos/demo-busca-progressiva-estoque.md) e a [regressão validada da liraglutida](docs/demos/regressao-liraglutida.md).
 
 ## Avaliação (Semana 3)
@@ -86,27 +85,31 @@ PYTHONPATH=src uv run python -m scripts.eval.week3_review --runs evals/results/w
 
 | Caminho | Papel |
 |---|---|
-| `data/raw`, `data/manifests` | Snapshots oficiais e proveniência |
-| `data/bronze`, `data/silver`, `data/gold` | Camadas derivadas reconstruíveis |
-| `data/releases` | Releases consolidados versionados (DVC) |
-| `data/vectorstore` | Índices ChromaDB reconstruíveis |
-| `src/ingestion`, `src/storage` | Conectores e contratos de armazenamento |
-| `src/rag` | Recuperação, geração, CLI e avaliação |
-| `scripts` | Coleta, curadoria, publicação e avaliação |
-| `evals` | Datasets, revisões e resultados de avaliação |
-| `docs` | Índice, entregáveis por semana, especificações e relatórios |
-| `tests` | Verificações automatizadas |
+| `data/raw`, `data/manifests`, `data/vocab`, `data/mappings` | Snapshots oficiais, proveniência, vocabulários v10 e vínculos UBS (Git) |
+| `data/releases`, `data/derived/chunks`, `data/curation` | Releases consolidados (`v2`–`v10`), chunks derivados e revisões pesadas (DVC; detalhes em [data/README.md](data/README.md)) |
+| `data/bronze`, `data/silver`, `data/gold` | Camadas Medallion operacionais reconstruíveis em runtime (gitignored) |
+| `data/vectorstore` | Índices ChromaDB reconstruíveis (índice ativo v10 no DVC) |
+| `src/ingestion`, `src/storage` | Conectores InfoSaúde-DF e persistência Medallion (Bronze JSON + Silver SQLite) |
+| `src/rag/{core,consolidated,legacy,cli}` | Recuperação, guardrails, chat, avaliação e CLI modularizados |
+| `scripts/{ingest,eval,archive}` | Scripts separados por ciclo de vida ([scripts/README.md](scripts/README.md)) |
+| `dags`, `infra/airflow` | DAGs do Apache Airflow 3 e containerização Docker/Compose |
+| `evals` | Datasets, revisões e resultados de avaliação ([evals/README.md](evals/README.md)) |
+| `docs` | Índice, entregáveis, especificações, guias (`docs/guias/`) e relatórios |
+| `tests/{unit/{rag,storage,ingestion,pipeline},integration}` | Verificações automatizadas organizadas por domínio ([tests/README.md](tests/README.md)) |
 
 ### Links principais da documentação
 
 - [Índice geral da documentação](docs/README.md)
+- [Governança de dados (Git × DVC × Medallion)](data/README.md)
+- [Índice de scripts ativos e arquivados](scripts/README.md)
 - [Entregáveis por semana (Challenge 2)](docs/entregaveis/README.md)
 - [Especificação funcional do MVP (SPEC-02)](docs/specs/SPEC-02-functional-mvp.md)
 - [Arquitetura da Engenharia de Dados (SPEC-00)](docs/specs/SPEC-00-architecture.md)
 - [Arquitetura do RAG (SPEC-04)](docs/specs/SPEC-04-rag-architecture.md)
 - [InfoSaúde-DF no RAG (SPEC-05)](docs/specs/SPEC-05-infosaude-live-api.md)
 - [Guia visual de métricas do RAG](src/rag/README.md)
-- [Semana 3: comparação LLM × RAG na v9](docs/reports/v9/semana3-llm-rag-v9.md)
+- [Comparação LLM × RAG na v10](docs/reports/v10/semana3-llm-rag-v10.md)
+- [Semana 3: comparação LLM × RAG na v9 (histórico)](docs/reports/v9/semana3-llm-rag-v9.md)
 
 ## Verificação de qualidade
 
@@ -143,7 +146,7 @@ O [caderno de conferência das 44 respostas](docs/reports/v9/conferencia-respost
 
 ### Verificação da entrega documental
 
-Execute `PYTHONPATH=src uv run python -m scripts.verify_documental_delivery` após restaurar os releases v8 e v9. O [ensaio da CLI](evals/results/week3_documental_citacoes_rollback.json) registrou texto e latência de cada consulta em modo lexical local. Nos oito casos v9 com referências esperadas, as oito saídas exibiram ID, versão e página. A consulta clínica exibiu a recusa. Na troca v9 → v8 → v9, as 11 respostas finais foram idênticas às primeiras. Essa conferência automática de referências usa as perguntas conhecidas da Semana 3. A revisão independente do conteúdo atualizado continua pendente.
+Execute `PYTHONPATH=src uv run python -m scripts.eval.verify_documental_delivery` após restaurar os releases v8 e v9. O [ensaio da CLI](evals/results/week3_documental_citacoes_rollback.json) registrou texto e latência de cada consulta em modo lexical local. Nos oito casos v9 com referências esperadas, as oito saídas exibiram ID, versão e página. A consulta clínica exibiu a recusa. Na troca v9 → v8 → v9, as 11 respostas finais foram idênticas às primeiras. Essa conferência automática de referências usa as perguntas conhecidas da Semana 3. A revisão independente do conteúdo atualizado continua pendente.
 
 O repositório de armazenamento grava os snapshots validados em `silver/estoque.sqlite3`, sob a raiz informada ao construtor. A chave combina medicamento, farmácia e instante da posição em UTC. Uma nova gravação da mesma chave substitui a posição, e uma coleta anterior à posição corrente continua disponível no histórico.
 

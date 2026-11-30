@@ -1,0 +1,33 @@
+{
+  "project": "RemedIA",
+  "generated_at_utc": "2026-11-30T00:55:54Z",
+  "bronze_drift": {
+    "total_sources": 17,
+    "unchanged_count": 17,
+    "changed_sources": [],
+    "missing_sources": [],
+    "has_drift": false
+  },
+  "human_governance": {
+    "counts": {
+      "approved": 30,
+      "corrected": 6,
+      "suspended": 0,
+      "rejected": 1,
+      "pending": 0
+    },
+    "pending_sections": [],
+    "suspended_sections": [],
+    "rejected_sections": [
+      "C10-S01"
+    ]
+  },
+  "token_economy": {
+    "bronze_raw_chars": 152015,
+    "silver_clean_body_chars": 85120,
+    "token_reduction_pct_body": 44.01
+  },
+  "f13_linked_pdfs": {
+    "total_links": 0
+  }
+}

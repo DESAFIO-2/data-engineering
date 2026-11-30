@@ -4,11 +4,15 @@
 
 > **Nota de organização:** os arquivos desta pasta são mantidos em seus caminhos planos originais porque são referenciados diretamente por código (`src/rag/consolidated_cli.py`), testes (`tests/unit/`), scripts de publicação/promoção (`scripts/`) e manifestos de releases congelados.
 
-## 1. Release v10 (Candidato) — Reconciliação de catálogo e chunks v2
+## 1. Release v10 (Aprovado) — Normalização aditiva, chunks v3 e LLM × RAG
 
 | Arquivo | Papel |
 |---|---|
-| [revisao-reconciliacao-v10-template.md](v10/revisao-reconciliacao-v10-template.md) | Folha de revisão técnica da reconciliação dos 80 pares de colisão no candidato `v10` |
+| [semana3-llm-rag-v10.md](v10/semana3-llm-rag-v10.md) | Relatório completo de comparação LLM × RAG na `v10` (busca consolidada, multi-chunk, `dev`/`test`, RAGAS 0.4.3 e achados de auditoria) |
+| [status-e-checklist-v10.md](v10/status-e-checklist-v10.md) | Status consolidado e checklist de entrega do release `v10` |
+| [avaliacoes-v10-2026-11-19.md](v10/avaliacoes-v10-2026-11-19.md) | Registro das avaliações `vector`/`hybrid` e rodada exploratória `dev` |
+| [revisao-v10-normalizada-jhiovana.md](v10/revisao-v10-normalizada-jhiovana.md) | Aprovação humana do release `corpus-consolidado-v10-aprovado-2026-11-17` |
+| [revisao-reconciliacao-v10-template.md](v10/revisao-reconciliacao-v10-template.md) | Folha de revisão técnica histórica da reconciliação dos 80 pares de colisão (`superseded`) |
 
 ## 2. Semana 3 — Comparação LLM × RAG (v9)
 

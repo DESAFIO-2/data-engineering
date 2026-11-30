@@ -18,6 +18,7 @@ from datetime import UTC, datetime
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
+from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -103,7 +104,13 @@ HOSTS = {
     "saude.df.gov.br",
     "info.saude.df.gov.br",
     "bvsms.saude.gov.br",
+    "www.sinj.df.gov.br",
+    "sinj.df.gov.br",
 }
+BLOCKED_URL_MARKERS = (
+    "cbm.df.gov.br",  # X01: POMED/CBMDF (restrito a militares/dependentes)
+    "nota_informativa_9.pdf",  # X02: LF-LAM TB/HIV (não generalizar para EAS/urocultura)
+)
 MAX_BYTES = 25 * 1024 * 1024
 
 
@@ -113,6 +120,9 @@ def digest(data: bytes) -> str:
 
 def safe_url(url: str, resolve: bool = True) -> None:
     p = urlsplit(url)
+    url_lower = url.lower()
+    if any(marker in url_lower for marker in BLOCKED_URL_MARKERS):
+        raise ValueError("URL explicitly excluded from general SUS corpus (X01/X02)")
     if (
         p.scheme != "https"
         or p.hostname not in HOSTS
@@ -121,8 +131,8 @@ def safe_url(url: str, resolve: bool = True) -> None:
         or p.port not in (None, 443)
     ):
         raise ValueError("URL outside official HTTPS allowlist")
-    if p.hostname == "www.gov.br" and not p.path.startswith("/saude/"):
-        raise ValueError("Only Ministério da Saúde paths allowed on gov.br")
+    if p.hostname == "www.gov.br" and not p.path.startswith(("/saude/", "/hubrasil/", "/anvisa/")):
+        raise ValueError("Only official health paths allowed on gov.br")
     if resolve:
         addresses = socket.getaddrinfo(p.hostname, 443, type=socket.SOCK_STREAM)
         if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global for a in addresses):
@@ -232,14 +242,27 @@ def clean(text):
     )
 
 
-def extract_html(body: bytes, content_type: str):
+def decode_html_bytes(body: bytes, content_type: str) -> str:
+    """Decode HTML bytes safely, falling back to cp1252 when UTF-8 headers wrap legacy BVS pages."""
     match = re.search(r"charset=[\"']?([\w-]+)", content_type, re.I)
     if not match:
         match = re.search(
             r"charset=[\"']?([\w-]+)", body[:8192].decode("ascii", errors="ignore"), re.I
         )
     encoding = match.group(1) if match else "utf-8"
-    html = body.decode(encoding, errors="replace")
+    try:
+        return body.decode(encoding, errors="strict")
+    except UnicodeDecodeError:
+        for fallback in ("utf-8", "cp1252", "latin-1"):
+            try:
+                return body.decode(fallback, errors="strict")
+            except UnicodeDecodeError:
+                continue
+        return body.decode(encoding, errors="replace")
+
+
+def extract_html(body: bytes, content_type: str):
+    html = decode_html_bytes(body, content_type)
     doc = Document()
     doc.feed(html)
     all_nodes = list(nodes(doc.root))
@@ -421,14 +444,106 @@ def collect(spec, timeout, retries):
         return record, []
 
 
+def verify_local_bronze_integrity(
+    manifest_path: Path = MANIFEST,
+    data_dir: Path = ROOT / "data",
+) -> dict[str, Any]:
+    """Verify local Bronze snapshots and extracted texts against manifest hashes without network."""
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Manifest not found: {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    sources_report: list[dict[str, Any]] = []
+    unchanged = 0
+    drifted = 0
+    missing = 0
+    for src in manifest.get("sources", []):
+        sid = src["source_id"]
+        raw_path = data_dir / src["path"]
+        txt_path = data_dir / src["text_path"]
+        if not raw_path.exists() or not txt_path.exists():
+            missing += 1
+            sources_report.append(
+                {
+                    "source_id": sid,
+                    "url": src.get("url"),
+                    "drift_status": "missing_local_file",
+                    "raw_sha256_ok": raw_path.exists(),
+                    "text_sha256_ok": txt_path.exists(),
+                }
+            )
+            continue
+        raw_sha = digest(raw_path.read_bytes())
+        txt_sha = digest(txt_path.read_bytes())
+        raw_ok = raw_sha == src.get("sha256")
+        txt_ok = txt_sha == src.get("text_sha256")
+        status = "unchanged" if (raw_ok and txt_ok) else "changed"
+        if status == "unchanged":
+            unchanged += 1
+        else:
+            drifted += 1
+        sources_report.append(
+            {
+                "source_id": sid,
+                "title": src.get("title"),
+                "url": src.get("url"),
+                "drift_status": status,
+                "raw_sha256_ok": raw_ok,
+                "text_sha256_ok": txt_ok,
+                "manifest_text_sha256": src.get("text_sha256"),
+                "observed_text_sha256": txt_sha,
+                "review_status": src.get("review_status", "pending"),
+            }
+        )
+    return {
+        "project": "RemedIA",
+        "checked_at_utc": datetime.now(UTC).isoformat(),
+        "mode": "local_bronze_verification",
+        "total_sources": len(sources_report),
+        "unchanged_count": unchanged,
+        "changed_count": drifted,
+        "missing_count": missing,
+        "has_drift": drifted > 0 or missing > 0,
+        "sources": sources_report,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--timeout", type=float, default=25)
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument(
+        "--check-drift",
+        action="store_true",
+        help="Verify local Bronze hashes (or compare after live collection) and write drift_report.json",
+    )
+    parser.add_argument(
+        "--live",
+        action="store_true",
+        help="When combined with --check-drift, fetch live URLs instead of only checking local Bronze snapshots",
+    )
+    parser.add_argument(
+        "--drift-output",
+        type=Path,
+        default=ROOT / "data/curation/complementares/drift_report.json",
+        help="Output JSON path for the drift verification report",
+    )
     args = parser.parse_args()
     if args.timeout <= 0 or not 0 <= args.retries <= 5 or not 1 <= args.workers <= 8:
         parser.error("Require positive timeout, retries 0..5 and workers 1..8")
+    if args.check_drift and not args.live:
+        report = verify_local_bronze_integrity()
+        args.drift_output.parent.mkdir(parents=True, exist_ok=True)
+        args.drift_output.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(
+            f"[RemedIA Bronze] Verificadas {report['total_sources']} fontes: "
+            f"{report['unchanged_count']} íntegras/sem deriva, "
+            f"{report['changed_count']} alteradas, {report['missing_count']} ausentes."
+        )
+        return 0 if not report["has_drift"] else 1
     previous = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
     old = {s["source_id"]: s for s in previous.get("sources", [])}
     old_chunks_path = RAW / "chunks.jsonl"
