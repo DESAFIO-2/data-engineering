@@ -122,7 +122,7 @@ xychart-beta
 
 ## 📚 Composição do *Golden Set* de Testes (120 Casos)
 
-O conjunto de avaliação ([`evals/datasets/golden_v1_draft.jsonl`](file:///c:/Users/jhiov/Documents/engenharia-dados/evals/datasets/golden_v1_draft.jsonl)) foi construído com **120 casos sintéticos controlados**:
+O conjunto de avaliação ([`evals/datasets/golden_v1_draft.jsonl`](../../evals/datasets/golden_v1_draft.jsonl)) foi construído com **120 casos sintéticos controlados**:
 
 ```mermaid
 xychart-beta
@@ -148,7 +148,7 @@ xychart-beta
 
 ## 💻 Arquivos de Código Relacionados
 
-* [`src/rag/metrics.py`](file:///c:/Users/jhiov/Documents/engenharia-dados/src/rag/metrics.py): Implementação matemática de Hit, Recall, Precision, MRR, BLEU, ROUGE e percentis.
-* [`src/rag/benchmark.py`](file:///c:/Users/jhiov/Documents/engenharia-dados/src/rag/benchmark.py): Executor do benchmark e exportador de relatórios (`.jsonl`, `.csv`, `.md`).
-* [`tests/unit/test_rag_metrics.py`](file:///c:/Users/jhiov/Documents/engenharia-dados/tests/unit/test_rag_metrics.py): Testes unitários com validação das métricas.
-* [`tests/unit/test_rag_benchmark.py`](file:///c:/Users/jhiov/Documents/engenharia-dados/tests/unit/test_rag_benchmark.py): Testes dos gates de segurança e isolamento de dados.
+* [`src/rag/core/metrics.py`](core/metrics.py): Implementação matemática de Hit, Recall, Precision, MRR, BLEU, ROUGE e percentis.
+* [`src/rag/legacy/benchmark.py`](legacy/benchmark.py): Executor do benchmark e exportador de relatórios (`.jsonl`, `.csv`, `.md`).
+* [`tests/unit/rag/test_rag_metrics.py`](../../tests/unit/rag/test_rag_metrics.py): Testes unitários com validação das métricas.
+* [`tests/unit/rag/test_rag_benchmark.py`](../../tests/unit/rag/test_rag_benchmark.py): Testes dos gates de segurança e isolamento de dados.

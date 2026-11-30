@@ -2,16 +2,11 @@
 
 **Objetivo:** localizar os entregáveis semanais, especificações normativas, relatórios técnicos e guias operacionais do projeto **SUS Cidadão**, mantendo claro o estado de cada informação.
 
-## 1. Entregáveis por semana (Challenge 2)
+## 1. Entregáveis de Base de Conhecimento e RAG (Challenge 2)
 
-- [Índice geral dos entregáveis](entregaveis/README.md) — visão consolidada do roadmap de 7 semanas do Challenge 2.
-- [Semana 1 — Definições do projeto](entregaveis/semana-01/README.md) — problema, stakeholders, riscos, regras de negócio e métricas.
-- [Semana 2 — Primeiro mecanismo RAG](entregaveis/semana-02/README.md) — base de conhecimento, curadoria, releases v5–v9 e recuperação.
+- [Índice dos entregáveis](entregaveis/README.md) — entregáveis sob responsabilidade deste repositório (base de conhecimento e RAG).
+- [Semana 2 — Primeiro mecanismo RAG](entregaveis/semana-02/README.md) — base de conhecimento, curadoria, releases `v5`–`v10`, indexação e recuperação.
 - [Semana 3 — Respostas baseadas em evidências](entregaveis/semana-03/README.md) — comparação LLM × RAG, métricas RAGAS e revisão factual.
-- [Semana 4 — Primeiro sistema multiagentes](entregaveis/semana-04/README.md) — planejado.
-- [Semana 5 — Agentes multimodais](entregaveis/semana-05/README.md) — planejado.
-- [Semana 6 — Aplicação funcional](entregaveis/semana-06/README.md) — planejado.
-- [Semana 7 — Relatório final + apresentação](entregaveis/semana-07/README.md) — planejado.
 
 ## 2. Especificações normativas
 
@@ -29,11 +24,17 @@
 - [RAG híbrido com ChromaDB](specs/SPEC-06-chromadb-vectorstore.md)
 - [RAG híbrido v7](specs/SPEC-09-rag-hibrido-v7.md)
 - [CEP → UBS e privacidade](specs/SPEC-10-cep-ubs-privacidade.md) — frente separada.
+- [Pipeline Medalhão, Painel HITL, Airflow 3 e RAG Híbrido (Fontes Complementares C01–C17)](specs/SPEC-11-complementares-medallion-airflow-chromadb.md) — **RemedIA**, Fase 1, Fase 2 e checklist de execução homologados.
+- [Design System dos Painéis Visuais Minimalistas](specs/SPEC-12-design-system-paineis-hitl.md) — tokens do modo noturno preto (`#0c0d10`), alternância claro/escuro e padrões compartilhados via `scripts/_panel_theme.py`.
 
 ## 4. Avaliação, relatórios e publicação
 
 - [Avaliação documental de RAG](specs/SPEC-03-golden-dataset-and-evaluation.md)
-- [Semana 3: comparação LLM × RAG na v9](reports/v9/semana3-llm-rag-v9.md) — protocolo, resultados de desenvolvimento/teste, RAGAS e pendências de validação.
+- [Avaliação científica das fontes complementares (ChromaDB + Gemini Embeddings 2)](reports/v11/avaliacao-complementares-chroma-gemini-embedding-2.md) — benchmark `lexical` × `vector` × `hybrid` ao vivo (**Hit@1 = 100%**, **MRR@5 = 1,0000**) no release `complementares-v1-aprovado-2026-11-29`.
+- [Relatório de auditoria de deriva e governança HITL](reports/v11/relatorio-auditoria-deriva.md) — integridade Bronze `17/17` e trilha de aprovação humana.
+- [Relatório Medalhão e integridade da v10](reports/v10/relatorio-medalhao-v10.md) — verificação `Bronze -> Silver -> Gold -> ChromaDB` do catálogo consolidado (`1.727` apresentações / `2.114` evidências).
+- [Comparação LLM × RAG na v10](reports/v10/semana3-llm-rag-v10.md) — matriz de 8 cenários, multi-chunk (`hybrid`), RAGAS 0.4.3 e recomendações no release aprovado `v10`.
+- [Semana 3: comparação LLM × RAG na v9 (histórico)](reports/v9/semana3-llm-rag-v9.md) — protocolo original, resultados de desenvolvimento/teste, RAGAS e revisão factual v9.
 - [Revisão e publicação do corpus](specs/SPEC-08-publication.md)
 - [Guia de métricas do RAG](../src/rag/README.md)
 - Demais auditorias, validações e revisões de releases v6–v9 estão catalogadas no [índice de relatórios](reports/README.md).
@@ -47,6 +48,7 @@
 - [Validação do chat v5](demos/validacao-chat-v5.md)
 - [Regressão validada — Liraglutida](demos/regressao-liraglutida.md)
 - [Guia de versionamento de dados (DVC + Drive)](guias/guia-dvc-drive.md)
+- [Guia operacional — Pipeline Medalhão, Painel Visual HITL e Apache Airflow 3](guias/guia-airflow-complementares.md) — cobre as DAGs `remedia_complementary_sources_medallion` (`C01`–`C17`) e `remedia_consolidated_catalog_medallion` (`v10`).
 
 ## 6. Padrão editorial
 
