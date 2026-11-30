@@ -49,8 +49,10 @@ def build_release(root: Path = ROOT) -> dict[str, Any]:
     manifest = json.loads(
         (root / "data/manifests/coleta-inicial-pdfs-2026-11-03.json").read_text(encoding="utf-8")
     )
-    curation = json.loads((root / "data/curation/rag_lote_1.json").read_text(encoding="utf-8"))
-    review_path = root / "data/curation/rag_lote_1_review.json"
+    curation = json.loads(
+        (root / "data/curation/rag-lote-1/rag_lote_1.json").read_text(encoding="utf-8")
+    )
+    review_path = root / "data/curation/rag-lote-1/rag_lote_1_review.json"
     review_bytes = review_path.read_bytes().replace(b"\r\n", b"\n")
     review = json.loads(review_bytes)
     sources = {s["source_id"]: s for s in manifest["sources"] if s["source_id"] in SOURCE_VERSIONS}
@@ -215,7 +217,7 @@ def build_release(root: Path = ROOT) -> dict[str, Any]:
         "human_domain_review": "approved",
         "reviewer": review["reviewer"],
         "review_date": review["review_date"],
-        "review_record": "data/curation/rag_lote_1_review.json",
+        "review_record": "data/curation/rag-lote-1/rag_lote_1_review.json",
         "review_record_sha256": sha256(review_bytes).hexdigest(),
         "pending_scope": [
             "Demais linhas do Farmácia Popular",
@@ -243,7 +245,7 @@ def build_release(root: Path = ROOT) -> dict[str, Any]:
         "review": {
             "reviewer": review["reviewer"],
             "review_date": review["review_date"],
-            "record_path": "data/curation/rag_lote_1_review.json",
+            "record_path": "data/curation/rag-lote-1/rag_lote_1_review.json",
             "record_sha256": sha256(review_bytes).hexdigest(),
             "scope": "Seis medicamentos e seis vínculos de canal",
         },

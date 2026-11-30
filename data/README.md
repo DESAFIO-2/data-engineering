@@ -11,7 +11,7 @@ Esta pasta separa **artefatos versionados** (Git e DVC) de **camadas operacionai
 | `mappings/` | Git | Vínculos auditados entre apresentações aprovadas e códigos externos UBS |
 | `vocab/` | Git | Vocabulários controlados v10 (`ingredients.json`, `forms.json`, `units.json`, `channels.json`) |
 | `corpus/experimental/` | Git | Fonte única do corpus experimental (sem espelho duplicado em `data/corpus/`) |
-| `curation/` | Git (relatórios leves) + **DVC** (`revisao-corpus-v{1..3}*.json`) | Histórico de revisões e arquivo de caches intermediários (`archive/`) |
+| `curation/` | Git (subpastas por versão `rag-lote-1/`, `v2/`, `v4/`, `fontes/`, `archive/`) + **DVC** (`v1/`, `v2/`, `v3/` — `revisao-corpus-*.json`) | Histórico de revisões por versão e arquivo de caches intermediários (`archive/`) |
 | `releases/` | **DVC** (`corpus-consolidado-v2..v10*`) + Git (`rag-lote-1`, 20 KB) | Releases documentais imutáveis com manifestos e hashes verificáveis |
 | `derived/chunks/` | **DVC** (`corpus-consolidado-v5..v10*`) | Chunks determinísticos derivados dos releases aprovados |
 | `vectorstore/chroma/consolidated/` | **DVC** (índice ativo) | Índices vetoriais ChromaDB reconstruíveis |

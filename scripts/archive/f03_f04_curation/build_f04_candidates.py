@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST = ROOT / "data/manifests/coleta-inicial-pdfs-2026-11-03.json"
-OUTPUT = ROOT / "data/curation/f04_catalogo_candidatos.jsonl"
+OUTPUT = ROOT / "data/curation/fontes/f04_catalogo_candidatos.jsonl"
 
 
 def main() -> None:

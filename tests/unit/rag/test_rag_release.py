@@ -94,13 +94,13 @@ def test_release_is_stable_and_distinguishes_presentations(release_root: Path) -
 def test_release_rejects_review_for_changed_curation(tmp_path: Path) -> None:
     for relative in (
         "data/manifests/coleta-inicial-pdfs-2026-11-03.json",
-        "data/curation/rag_lote_1.json",
-        "data/curation/rag_lote_1_review.json",
+        "data/curation/rag-lote-1/rag_lote_1.json",
+        "data/curation/rag-lote-1/rag_lote_1_review.json",
     ):
         target = tmp_path / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, target)
-    curation_path = tmp_path / "data/curation/rag_lote_1.json"
+    curation_path = tmp_path / "data/curation/rag-lote-1/rag_lote_1.json"
     curation = json.loads(curation_path.read_text(encoding="utf-8"))
     curation["items"][0]["strength"] = "10 mg"
     curation_path.write_text(json.dumps(curation), encoding="utf-8")

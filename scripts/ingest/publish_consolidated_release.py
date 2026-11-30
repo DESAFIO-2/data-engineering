@@ -142,7 +142,7 @@ def prepare(root: Path) -> tuple[dict[str, bytes], dict]:
             raise ValueError(f"Medicamento sem ID: {occ['occurrence_id']}")
         if occ["item_type"] == "supply" and (occ.get("medicine_id") is not None or not occ.get("supply_id")):
             raise ValueError(f"Insumo sem identificador próprio: {occ['occurrence_id']}")
-    descriptions_path = root / "data/curation/f03-descricoes-coluna-pdf.json"
+    descriptions_path = root / "data/curation/fontes/f03-descricoes-coluna-pdf.json"
     descriptions_bytes = descriptions_path.read_bytes()
     descriptions = json.loads(descriptions_bytes)
     if set(descriptions) != {o["occurrence_id"] for o in all_occurrences if o["source"]["source_id"] == "F03"}:
@@ -206,8 +206,8 @@ def prepare(root: Path) -> tuple[dict[str, bytes], dict]:
         "input_manifest_sha256": digest(original),
         "f03_description_extract_sha256": digest(descriptions_bytes),
         "supply_type_review": {
-            "path": "data/curation/revisao-tipo-itens-f01-v4.json",
-            "sha256": digest((root / "data/curation/revisao-tipo-itens-f01-v4.json").read_bytes()),
+            "path": "data/curation/v4/revisao-tipo-itens-f01-v4.json",
+            "sha256": digest((root / "data/curation/v4/revisao-tipo-itens-f01-v4.json").read_bytes()),
         },
         "review_reference": {
             "path": "data/corpus/review-log.jsonl",
