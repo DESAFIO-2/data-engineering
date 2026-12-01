@@ -751,3 +751,13 @@ def test_panel_suggestions_leave_signed_decision_untouched(tmp_path: Path) -> No
     assert 'dec?.status || suggestion?.action' not in html
     assert 'id="suggestedAction"' in html
     assert 'dec?.rationale ?? suggestion?.rationale' not in html
+
+
+def test_rules_reply_degrades_gracefully_without_complementary_module(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from rag.pfpb.chat import reply
+
+    monkeypatch.setenv("APP_PFPB_COMPLEMENTARY_RELEASE_DIR", str(tmp_path / "missing"))
+    answer = reply("Quais documentos preciso para a Farmácia Popular?", {})
+    assert answer is not None and "não está disponível" in answer

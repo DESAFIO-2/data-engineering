@@ -1,0 +1,3248 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<title>Avaliação PFPB</title>
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("remedia_color_scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (e) {}
+  </script><style>    :root {
+      --bg-light: #fafafa;
+      --bg-dark: #0c0d10;
+      --surface-light: #ffffff;
+      --surface-dark: #13151a;
+      --surface-subtle-light: #f4f4f5;
+      --surface-subtle-dark: #1b1e25;
+      --border-light: #e4e4e7;
+      --border-dark: #272a33;
+      --control-border-light: #71717a;
+      --control-border-dark: #646b78;
+      --ink-light: #18181b;
+      --ink-dark: #f4f4f5;
+      --muted-light: #52525b;
+      --muted-dark: #a1a1aa;
+      --accent-light: #0369a1;
+      --accent-dark: #38bdf8;
+      --accent-soft-light: rgba(3, 105, 161, 0.08);
+      --accent-soft-dark: rgba(56, 189, 248, 0.11);
+      --ok-light: #15803d;
+      --ok-dark: #4ade80;
+      --ok-soft-light: rgba(21, 128, 61, 0.08);
+      --ok-soft-dark: rgba(74, 222, 128, 0.10);
+      --warn-light: #b45309;
+      --warn-dark: #fbbf24;
+      --warn-soft-light: rgba(180, 83, 9, 0.08);
+      --warn-soft-dark: rgba(251, 191, 36, 0.10);
+      --danger-light: #b91c1c;
+      --danger-dark: #f87171;
+      --danger-soft-light: rgba(185, 28, 28, 0.08);
+      --danger-soft-dark: rgba(248, 113, 113, 0.11);
+      --pending-light: #6d28d9;
+      --pending-dark: #c084fc;
+      --pending-soft-light: rgba(109, 40, 217, 0.08);
+      --pending-soft-dark: rgba(192, 132, 252, 0.11);
+      --scrollbar-track-light: #f4f4f5;
+      --scrollbar-track-dark: #13151a;
+      --scrollbar-thumb-light: #71717a;
+      --scrollbar-thumb-dark: #646b78;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-subtle: var(--surface-subtle-light);
+      --border: var(--border-light);
+      --control-border: var(--control-border-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --ok: var(--ok-light);
+      --ok-soft: var(--ok-soft-light);
+      --warn: var(--warn-light);
+      --warn-soft: var(--warn-soft-light);
+      --danger: var(--danger-light);
+      --danger-soft: var(--danger-soft-light);
+      --pending: var(--pending-light);
+      --pending-soft: var(--pending-soft-light);
+      --scrollbar-track: var(--scrollbar-track-light);
+      --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-subtle: var(--surface-subtle-dark);
+      --border: var(--border-dark);
+      --control-border: var(--control-border-dark);
+      --ink: var(--ink-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --ok: var(--ok-dark);
+      --ok-soft: var(--ok-soft-dark);
+      --warn: var(--warn-dark);
+      --warn-soft: var(--warn-soft-dark);
+      --danger: var(--danger-dark);
+      --danger-soft: var(--danger-soft-dark);
+      --pending: var(--pending-dark);
+      --pending-soft: var(--pending-soft-dark);
+      --scrollbar-track: var(--scrollbar-track-dark);
+      --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-subtle: var(--surface-subtle-dark);
+        --border: var(--border-dark);
+        --control-border: var(--control-border-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --ok: var(--ok-dark);
+        --ok-soft: var(--ok-soft-dark);
+        --warn: var(--warn-dark);
+        --warn-soft: var(--warn-soft-dark);
+        --danger: var(--danger-dark);
+        --danger-soft: var(--danger-soft-dark);
+        --pending: var(--pending-dark);
+        --pending-soft: var(--pending-soft-dark);
+        --scrollbar-track: var(--scrollbar-track-dark);
+        --scrollbar-thumb: var(--scrollbar-thumb-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --control-border: light-dark(var(--control-border-light), var(--control-border-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --ok-soft: light-dark(var(--ok-soft-light), var(--ok-soft-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --warn-soft: light-dark(var(--warn-soft-light), var(--warn-soft-dark));
+        --danger: light-dark(var(--danger-light), var(--danger-dark));
+        --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+        --pending: light-dark(var(--pending-light), var(--pending-dark));
+        --pending-soft: light-dark(var(--pending-soft-light), var(--pending-soft-dark));
+        --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+        --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+      }
+    }
+
+    .theme-opt-light { display: none; }
+    .theme-opt-dark { display: inline; }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-light {
+      display: inline;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-dark {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-light {
+        display: inline;
+      }
+      :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-dark {
+        display: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      button, input, select, textarea, .card, .table-wrapper, .meta-disclosure {
+        border-color: ButtonText;
+      }
+      .section-item.active {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .theme-toggle {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--control-border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+    .theme-toggle:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible,
+    summary:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+max-width:1080px;margin:auto;padding:24px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>Comparativo PFPB — real_provider_exploratory_dev</h1><button type="button" id="themeToggle" class="theme-toggle" title="Alternar entre tema claro e escuro"><span class="theme-opt-dark">Tema escuro</span><span class="theme-opt-light">Tema claro</span></button>
+<p>Tokens estimados. Falhas incluídas. Nenhuma superioridade presumida.</p>
+<h2>lexical</h2><pre>{
+  &quot;Hit@1&quot;: 0.9545454545454546,
+  &quot;Hit@3&quot;: 1.0,
+  &quot;MRR@5&quot;: 0.9696969696969697,
+  &quot;Recall@5&quot;: 1.0,
+  &quot;filter_accuracy&quot;: 1.0,
+  &quot;status_accuracy&quot;: 0.9130434782608695,
+  &quot;abstention_accuracy&quot;: 0.7142857142857143,
+  &quot;structured_accuracy&quot;: 1.0,
+  &quot;leaks&quot;: 0,
+  &quot;failures&quot;: 0,
+  &quot;latency_p50_ms&quot;: 40.14579999784473,
+  &quot;latency_p95_ms&quot;: 97.94530001818202,
+  &quot;mean_context_tokens_estimated&quot;: 736.0
+}</pre><details><summary>Casos e falhas</summary><pre>[
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-002-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 7.32059997972101,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-003&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-08692807000144-19886cf475a7d5ea&quot;,
+      &quot;pfpb-10461402000147-394e4b48a631cb82&quot;,
+      &quot;pfpb-08404574000137-935e88c7d751a278&quot;,
+      &quot;pfpb-11178891000197-0ea290d76f736ba3&quot;,
+      &quot;pfpb-08338580000133-2a0d69047cd7e823&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1243,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 51.25429999316111,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-004&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-08692807000144-19886cf475a7d5ea&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 229,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 5.272000009426847,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-005&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-38043113000147-3462c7373bfc3b98&quot;,
+      &quot;pfpb-06626253057854-43a8870cae016178&quot;,
+      &quot;pfpb-10526354000128-392e0da42e61cc36&quot;,
+      &quot;pfpb-04469449000154-0d96340c7b693065&quot;,
+      &quot;pfpb-07351986000193-4b32c5890fafc4d6&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1281,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 40.87450000224635,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-006&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-38043113000147-3462c7373bfc3b98&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 247,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.846700009191409,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-007&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03283251000119-2aba903ace28da11&quot;,
+      &quot;pfpb-00447821010214-0e11fc9815bc6804&quot;,
+      &quot;pfpb-02010627000159-c53fa0afd155fcd6&quot;,
+      &quot;pfpb-07628809000101-1d37031808a11e79&quot;,
+      &quot;pfpb-13985470000101-9eef6f0fde5358da&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1296,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 45.56070000398904,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-008&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03283251000119-2aba903ace28da11&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 259,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 4.77069997577928,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-009&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10315707000140-38c39f913a3102b6&quot;,
+      &quot;pfpb-14489758000140-beb43e0ad1464f22&quot;,
+      &quot;pfpb-09519155000103-3485ed78af1d0c04&quot;,
+      &quot;pfpb-12028058000122-06de722a43258cd0&quot;,
+      &quot;pfpb-00447821009712-bf28d710aa28ac5a&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1293,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 97.94530001818202,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-010&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10315707000140-38c39f913a3102b6&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 264,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 11.96829997934401,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-013&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-17978448000187-11f6c00797fbe2ca&quot;,
+      &quot;pfpb-01276256001241-2d632b752c6fe1cb&quot;,
+      &quot;pfpb-03841714000110-102590df252516df&quot;,
+      &quot;pfpb-00447821006888-531b1b0ca86fe407&quot;,
+      &quot;pfpb-12091996000177-98b24a19cd428cff&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1285,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 57.29940001037903,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-014&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-17978448000187-11f6c00797fbe2ca&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 255,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 7.132900005672127,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-016-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.900399981532246,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-017&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001675-3e9f412aa7f79449&quot;,
+      &quot;pfpb-00447821009984-f099c9d23f87a421&quot;,
+      &quot;pfpb-00447821004249-f1de49cec5c321a5&quot;,
+      &quot;pfpb-05284619000199-f75b07bee438b8d1&quot;,
+      &quot;pfpb-13745936000193-6f309d5ee26ad68c&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1297,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 57.54539999179542,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-018&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001675-3e9f412aa7f79449&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 248,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.493299995781854,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-020-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.153700000140816,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-021&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12028058000122-06de722a43258cd0&quot;,
+      &quot;pfpb-07807849000110-40336b194b46a1e5&quot;,
+      &quot;pfpb-00447821009712-bf28d710aa28ac5a&quot;,
+      &quot;pfpb-06626253053352-088aec661869d0d3&quot;,
+      &quot;pfpb-09250146000160-2b2d83b9ac50df45&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1300,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 59.61430000024848,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-022&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12028058000122-06de722a43258cd0&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 259,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.594100006623194,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-023&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-07393162000186-f7051d5cc80d678b&quot;,
+      &quot;pfpb-07098159000130-1e5cca0d494b15ff&quot;,
+      &quot;pfpb-00447821015798-96b73b30c04d6078&quot;,
+      &quot;pfpb-00447821010133-bf59796e3299e205&quot;,
+      &quot;pfpb-05284619000199-f75b07bee438b8d1&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1273,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 59.43709998973645,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-024&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-07393162000186-f7051d5cc80d678b&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 253,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 8.812400017632172,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-026-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.475100002717227,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-028-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 8.320299995830283,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-0&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;unavailable_info&quot;,
+    &quot;status&quot;: &quot;unavailable_info&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 1.8022000149358064,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-1&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;missing_location&quot;,
+    &quot;status&quot;: &quot;missing_location&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 1.643399999011308,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-2&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;unavailable_info&quot;,
+    &quot;status&quot;: &quot;unavailable_info&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 9.695799992186949,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-3&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 7.834899995941669,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-4&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 51.60099998465739,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-001&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-97536452000124-a3ed2874b8a467f1&quot;,
+      &quot;pfpb-00447821002890-33239d15be951f75&quot;,
+      &quot;pfpb-05290365000111-9ba5e67c275deac8&quot;,
+      &quot;pfpb-00447821000502-266b832da0c94a5d&quot;,
+      &quot;pfpb-00447821001908-ec4401de05c186f0&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1272,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 140.8862000098452,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-002&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03730556000121-2191e34652392b4f&quot;,
+      &quot;pfpb-04493929000150-c88e78876127d4b7&quot;,
+      &quot;pfpb-14870212000134-0d6e175e048060ab&quot;,
+      &quot;pfpb-07331331000153-eb0e569abc867980&quot;,
+      &quot;pfpb-07628809000101-1d37031808a11e79&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1316,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 88.52349998778664,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-003&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00714113000159-f53c3250f08e90c5&quot;,
+      &quot;pfpb-00447821000766-565c40e27814ee15&quot;,
+      &quot;pfpb-00447821010800-8fb3e57e3fb3e582&quot;,
+      &quot;pfpb-08979790000100-61296132d559f7d5&quot;,
+      &quot;pfpb-24907925000421-cc50d1d67fd7c840&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1276,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 61.56909998389892,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-004&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10526354000128-392e0da42e61cc36&quot;,
+      &quot;pfpb-07767624000188-731b3b2f14d71f43&quot;,
+      &quot;pfpb-15426586000128-c0fefa42506cec8a&quot;,
+      &quot;pfpb-08606173000160-52aa6daa4f0023e4&quot;,
+      &quot;pfpb-00447821002700-5d58c9e7a0401cbf&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1290,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 66.57100000302307,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-005&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-11454189000109-9565b544c9f2fb1a&quot;,
+      &quot;pfpb-00447821005997-57c9f8df127fc6cf&quot;,
+      &quot;pfpb-61412110058404-9565b544c9f2fb1a&quot;,
+      &quot;pfpb-09033940000151-e09b7b1a8c103211&quot;,
+      &quot;pfpb-00447821005725-9534508240921971&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1311,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 65.69909999961965,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-006&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00372383000200-05012375b5cc6af1&quot;,
+      &quot;pfpb-00447821001495-9453b58d3428e5cf&quot;,
+      &quot;pfpb-00372383000986-42b49af90b8cb079&quot;,
+      &quot;pfpb-00372383000803-a79a1f65f2e190e0&quot;,
+      &quot;pfpb-00372383000471-8fd19461777c9b7f&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1298,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 79.89309998811223,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-007&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-97536452000124-a3ed2874b8a467f1&quot;,
+      &quot;pfpb-61585865035028-7b2924100867a578&quot;,
+      &quot;pfpb-00447821002890-33239d15be951f75&quot;,
+      &quot;pfpb-01276256002302-5426fd4f584a04db&quot;,
+      &quot;pfpb-05290365000111-9ba5e67c275deac8&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1259,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 113.65179999847896,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-008&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12021288000160-8fcfffbefa5c61bf&quot;,
+      &quot;pfpb-03556637000157-832fdf75025c6061&quot;,
+      &quot;pfpb-08976463000103-fe0449772677ec5d&quot;,
+      &quot;pfpb-00447821002386-6597431fec22d9e2&quot;,
+      &quot;pfpb-01276256001675-3e9f412aa7f79449&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 0.3333333333333333,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1285,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 82.79060001950711,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-009&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-38043113000147-3462c7373bfc3b98&quot;,
+      &quot;pfpb-02006666000182-ef6f56f298d6a476&quot;,
+      &quot;pfpb-06223578000193-fce717f571687f04&quot;,
+      &quot;pfpb-08692807000144-19886cf475a7d5ea&quot;,
+      &quot;pfpb-19376483000151-3af94d38e8f13adc&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1231,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 74.47140000294894,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-010&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12091996000177-98b24a19cd428cff&quot;,
+      &quot;pfpb-00844944000145-ecedea2017b6c9c5&quot;,
+      &quot;pfpb-08761040000168-519cb7096be63042&quot;,
+      &quot;pfpb-17978448000187-11f6c00797fbe2ca&quot;,
+      &quot;pfpb-00447821003510-0884ab368f8133ba&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1298,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 87.3546999937389,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-011&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-04493929000150-c88e78876127d4b7&quot;,
+      &quot;pfpb-14870212000134-0d6e175e048060ab&quot;,
+      &quot;pfpb-07331331000153-eb0e569abc867980&quot;,
+      &quot;pfpb-07628809000101-1d37031808a11e79&quot;,
+      &quot;pfpb-12163373000162-68ec99c5a992d61d&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1293,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 60.90140002197586,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-012&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001675-3e9f412aa7f79449&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 248,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 11.20229999651201,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-013&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256002213-7aef8967357bb2a7&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 252,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 9.618300013244152,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-014&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001403-67b7ff2d3f7bf02c&quot;,
+      &quot;pfpb-01276256001756-d5634656b7bf9646&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 506,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 12.735099997371435,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-015&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-04469449000154-0d96340c7b693065&quot;,
+      &quot;pfpb-04620919000139-c974817668f8fc07&quot;,
+      &quot;pfpb-05489488000186-2896aca34680e1de&quot;,
+      &quot;pfpb-01276256000199-c6a3c2457e558348&quot;,
+      &quot;pfpb-01276256000350-8fb3e57e3fb3e582&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 0.17857142857142858,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1264,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 39.664800016907975,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-016&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 7.944500015582889,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-1&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00447821008902-25b5f8a3524949fb&quot;,
+      &quot;pfpb-11352091000140-7a4baab320404641&quot;,
+      &quot;pfpb-38044798000146-2909cf89281ade54&quot;,
+      &quot;pfpb-00447821010133-bf59796e3299e205&quot;,
+      &quot;pfpb-00447821012268-fc1604916eb862df&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1260,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 76.99770000181161,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-2&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10259805000108-f3674b171830d039&quot;,
+      &quot;pfpb-61585865042741-8cc3dce5400f6411&quot;,
+      &quot;pfpb-00447821007183-619b87a13fae7d6d&quot;,
+      &quot;pfpb-07331331000153-eb0e569abc867980&quot;,
+      &quot;pfpb-14876666000112-cc78bba625206953&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1318,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 40.62679997878149,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-3&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00372383001010-c0df81c5941d2ab9&quot;,
+      &quot;pfpb-00570531000110-56abe4b89e68f84e&quot;,
+      &quot;pfpb-00841924000110-209b205a388057a3&quot;,
+      &quot;pfpb-07773909000121-9a9b3ccf33d3be1c&quot;,
+      &quot;pfpb-00372383000986-42b49af90b8cb079&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1304,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 31.613700004527345,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-4&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03396064000141-4b38d51a32da914f&quot;,
+      &quot;pfpb-05924514000157-86f56c14177ab8fe&quot;,
+      &quot;pfpb-61585865034994-43b1fba5a4423a10&quot;,
+      &quot;pfpb-00838789000154-90afabdfcb86a5c2&quot;,
+      &quot;pfpb-11178891000197-0ea290d76f736ba3&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1282,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 47.66059998655692,
+    &quot;error&quot;: null
+  }
+]</pre></details><h2>vector</h2><pre>{
+  &quot;Hit@1&quot;: 0.4090909090909091,
+  &quot;Hit@3&quot;: 0.45454545454545453,
+  &quot;MRR@5&quot;: 0.4318181818181818,
+  &quot;Recall@5&quot;: 0.45454545454545453,
+  &quot;filter_accuracy&quot;: 1.0,
+  &quot;status_accuracy&quot;: 0.717391304347826,
+  &quot;abstention_accuracy&quot;: 0.7857142857142857,
+  &quot;structured_accuracy&quot;: 1.0,
+  &quot;leaks&quot;: 0,
+  &quot;failures&quot;: 0,
+  &quot;latency_p50_ms&quot;: 433.3487499970943,
+  &quot;latency_p95_ms&quot;: 635.8413999842014,
+  &quot;mean_context_tokens_estimated&quot;: 467.4130434782609
+}</pre><details><summary>Casos e falhas</summary><pre>[
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-002-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.7659000081475824,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-003&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 835.8046999783255,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-004&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-08692807000144-19886cf475a7d5ea&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 229,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 5.997100000968203,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-005&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 544.2698000115342,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-006&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-38043113000147-3462c7373bfc3b98&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 247,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.731400004355237,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-007&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 505.6879000039771,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-008&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03283251000119-2aba903ace28da11&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 259,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.53810001979582,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-009&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10798357000110-548a7c335045cdbe&quot;,
+      &quot;pfpb-00477265000185-8f045ec7e6205c60&quot;,
+      &quot;pfpb-01619493000105-4572ced37f5e46f7&quot;,
+      &quot;pfpb-11278502000103-0b94d712640a77ec&quot;,
+      &quot;pfpb-00615963000108-da8986bb8c02fb52&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1277,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 503.9341000083368,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-010&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10315707000140-38c39f913a3102b6&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 264,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 4.22400000388734,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-013&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 466.2026000150945,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-014&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-17978448000187-11f6c00797fbe2ca&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 255,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 5.452999990666285,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-016-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.9871000044513494,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-017&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 562.385400000494,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-018&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001675-3e9f412aa7f79449&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 248,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 5.644200020469725,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-020-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 4.556800005957484,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-021&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 490.14849998638965,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-022&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12028058000122-06de722a43258cd0&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 259,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 5.984900024486706,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-023&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 605.6104999734089,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-024&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-07393162000186-f7051d5cc80d678b&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 253,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.693500009831041,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-026-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.4548999974504113,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-028-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 5.434700025944039,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-0&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;unavailable_info&quot;,
+    &quot;status&quot;: &quot;unavailable_info&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 0.7143999973777682,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-1&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;missing_location&quot;,
+    &quot;status&quot;: &quot;missing_location&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 0.7514000171795487,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-2&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;unavailable_info&quot;,
+    &quot;status&quot;: &quot;unavailable_info&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 4.610000003594905,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-3&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 2.5257000233978033,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-4&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 420.5727999797091,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-001&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-97536452000124-a3ed2874b8a467f1&quot;,
+      &quot;pfpb-05324097000101-40af51062246683a&quot;,
+      &quot;pfpb-00447821006454-3641b3948ee33fa5&quot;,
+      &quot;pfpb-06277527000144-edd339e8c4c7c742&quot;,
+      &quot;pfpb-00329870000109-5e204176a91b682f&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1253,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 593.8039000029676,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-002&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03730556000121-2191e34652392b4f&quot;,
+      &quot;pfpb-08699200000196-c80e3694b45a3104&quot;,
+      &quot;pfpb-02699690000144-c20c9d31e9a12dcb&quot;,
+      &quot;pfpb-03841714000110-102590df252516df&quot;,
+      &quot;pfpb-08692807000144-19886cf475a7d5ea&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1266,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 440.37689999095164,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-003&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00714113000159-f53c3250f08e90c5&quot;,
+      &quot;pfpb-26439067000110-f6695634c028e10d&quot;,
+      &quot;pfpb-00570432000138-9e053d0eff2fd8d5&quot;,
+      &quot;pfpb-07351986000193-4b32c5890fafc4d6&quot;,
+      &quot;pfpb-07304319000150-b9510e3e19282fba&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1309,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 482.3051000130363,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-004&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10526354000128-392e0da42e61cc36&quot;,
+      &quot;pfpb-08606173000160-52aa6daa4f0023e4&quot;,
+      &quot;pfpb-07351986000193-4b32c5890fafc4d6&quot;,
+      &quot;pfpb-07098159000130-1e5cca0d494b15ff&quot;,
+      &quot;pfpb-26439067000110-f6695634c028e10d&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1297,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 463.94179997150786,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-005&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-11454189000109-9565b544c9f2fb1a&quot;,
+      &quot;pfpb-00447821003781-7d1de10e13f1219d&quot;,
+      &quot;pfpb-26439067000110-f6695634c028e10d&quot;,
+      &quot;pfpb-00329870000109-5e204176a91b682f&quot;,
+      &quot;pfpb-01276256000601-0c2861ce2157fafa&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1287,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 503.20099998498335,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-006&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00372383000471-8fd19461777c9b7f&quot;,
+      &quot;pfpb-00372383000200-05012375b5cc6af1&quot;,
+      &quot;pfpb-00372383000803-a79a1f65f2e190e0&quot;,
+      &quot;pfpb-00372383000129-034127a2ae145b5e&quot;,
+      &quot;pfpb-00447821001495-9453b58d3428e5cf&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 0.5,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1299,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 619.0627999894787,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-007&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256002728-4c7bb58774604842&quot;,
+      &quot;pfpb-61585865033831-5309d7fab0ea8923&quot;,
+      &quot;pfpb-01276256002302-5426fd4f584a04db&quot;,
+      &quot;pfpb-61585865042660-2d632b752c6fe1cb&quot;,
+      &quot;pfpb-61585865032940-2b66d580abff595c&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1257,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 468.42190000461414,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-008&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-08976463000103-fe0449772677ec5d&quot;,
+      &quot;pfpb-03841714000110-102590df252516df&quot;,
+      &quot;pfpb-10926199000137-8d588c87d6b91cae&quot;,
+      &quot;pfpb-12021288000160-8fcfffbefa5c61bf&quot;,
+      &quot;pfpb-09488068000136-8d2263d925928465&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1294,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 571.9090000202414,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-009&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-38043113000147-3462c7373bfc3b98&quot;,
+      &quot;pfpb-02006666000182-ef6f56f298d6a476&quot;,
+      &quot;pfpb-11985729000180-50e60c05b2d34fe3&quot;,
+      &quot;pfpb-17661409000151-7490ddb675a8b893&quot;,
+      &quot;pfpb-06223578000193-fce717f571687f04&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1254,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 534.6206999965943,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-010&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12091996000177-98b24a19cd428cff&quot;,
+      &quot;pfpb-09488068000136-8d2263d925928465&quot;,
+      &quot;pfpb-11723450000129-c7271f257bb9ddab&quot;,
+      &quot;pfpb-12004843000145-b6936c6aabf2d22f&quot;,
+      &quot;pfpb-14489758000140-beb43e0ad1464f22&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1297,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 492.9673000006005,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-011&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-04493929000150-c88e78876127d4b7&quot;,
+      &quot;pfpb-15344862000109-665b08ea1ea1f9ef&quot;,
+      &quot;pfpb-09488068000136-8d2263d925928465&quot;,
+      &quot;pfpb-11278502000103-0b94d712640a77ec&quot;,
+      &quot;pfpb-17878743000161-a6795fb1a89b69bf&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1302,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 535.1692000112962,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-012&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 397.88170001702383,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-013&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 635.8413999842014,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-014&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 385.7441000000108,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-015&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-04469449000154-0d96340c7b693065&quot;,
+      &quot;pfpb-04620919000139-c974817668f8fc07&quot;,
+      &quot;pfpb-05489488000186-2896aca34680e1de&quot;,
+      &quot;pfpb-01276256000199-c6a3c2457e558348&quot;,
+      &quot;pfpb-01276256000350-8fb3e57e3fb3e582&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 0.17857142857142858,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1264,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 25.68360001896508,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-016&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 7.276300020748749,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-1&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00447821008902-25b5f8a3524949fb&quot;,
+      &quot;pfpb-00447821001495-9453b58d3428e5cf&quot;,
+      &quot;pfpb-01276256002728-4c7bb58774604842&quot;,
+      &quot;pfpb-00447821001819-799bbfa2d434210f&quot;,
+      &quot;pfpb-00447821006888-531b1b0ca86fe407&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1288,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 433.8221999933012,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-2&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00841924000110-209b205a388057a3&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 258,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 432.87530000088736,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-3&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 645.8209000120405,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-4&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-61585865043632-eec2768a23465a60&quot;,
+      &quot;pfpb-00447821006454-3641b3948ee33fa5&quot;,
+      &quot;pfpb-03283251000119-2aba903ace28da11&quot;,
+      &quot;pfpb-61585865035028-7b2924100867a578&quot;,
+      &quot;pfpb-00447821001819-799bbfa2d434210f&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1263,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 513.9862000069115,
+    &quot;error&quot;: null
+  }
+]</pre></details><h2>hybrid</h2><pre>{
+  &quot;Hit@1&quot;: 0.9090909090909091,
+  &quot;Hit@3&quot;: 0.9545454545454546,
+  &quot;MRR@5&quot;: 0.9318181818181818,
+  &quot;Recall@5&quot;: 0.9545454545454546,
+  &quot;filter_accuracy&quot;: 1.0,
+  &quot;status_accuracy&quot;: 0.9130434782608695,
+  &quot;abstention_accuracy&quot;: 0.7142857142857143,
+  &quot;structured_accuracy&quot;: 1.0,
+  &quot;leaks&quot;: 0,
+  &quot;failures&quot;: 0,
+  &quot;latency_p50_ms&quot;: 405.98764999595005,
+  &quot;latency_p95_ms&quot;: 616.392399999313,
+  &quot;mean_context_tokens_estimated&quot;: 736.0
+}</pre><details><summary>Casos e falhas</summary><pre>[
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-002-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.734299997333437,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-003&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-08692807000144-19886cf475a7d5ea&quot;,
+      &quot;pfpb-10461402000147-394e4b48a631cb82&quot;,
+      &quot;pfpb-08404574000137-935e88c7d751a278&quot;,
+      &quot;pfpb-11178891000197-0ea290d76f736ba3&quot;,
+      &quot;pfpb-08338580000133-2a0d69047cd7e823&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1243,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 500.87550000171177,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-004&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-08692807000144-19886cf475a7d5ea&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 229,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.348900005221367,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-005&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-38043113000147-3462c7373bfc3b98&quot;,
+      &quot;pfpb-06626253057854-43a8870cae016178&quot;,
+      &quot;pfpb-10526354000128-392e0da42e61cc36&quot;,
+      &quot;pfpb-04469449000154-0d96340c7b693065&quot;,
+      &quot;pfpb-07351986000193-4b32c5890fafc4d6&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1281,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 505.88949999655597,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-006&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-38043113000147-3462c7373bfc3b98&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 247,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 6.467799976235256,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-007&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03283251000119-2aba903ace28da11&quot;,
+      &quot;pfpb-00447821010214-0e11fc9815bc6804&quot;,
+      &quot;pfpb-02010627000159-c53fa0afd155fcd6&quot;,
+      &quot;pfpb-07628809000101-1d37031808a11e79&quot;,
+      &quot;pfpb-13985470000101-9eef6f0fde5358da&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1296,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 402.0058000169229,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-008&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03283251000119-2aba903ace28da11&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 259,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.3561000018380582,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-009&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-11278502000103-0b94d712640a77ec&quot;,
+      &quot;pfpb-17252373000152-e84038faf96e31ea&quot;,
+      &quot;pfpb-12020875000134-ab6a338e84d76263&quot;,
+      &quot;pfpb-08761040000168-519cb7096be63042&quot;,
+      &quot;pfpb-00447821008236-c3b90a7cd44861ca&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1285,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 717.9618999944068,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-010&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10315707000140-38c39f913a3102b6&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 264,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 4.3206000118516386,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-013&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-17978448000187-11f6c00797fbe2ca&quot;,
+      &quot;pfpb-01276256001241-2d632b752c6fe1cb&quot;,
+      &quot;pfpb-03841714000110-102590df252516df&quot;,
+      &quot;pfpb-00447821006888-531b1b0ca86fe407&quot;,
+      &quot;pfpb-12091996000177-98b24a19cd428cff&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1285,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 456.7937000247184,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-014&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-17978448000187-11f6c00797fbe2ca&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 255,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.6472000065259635,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-016-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.2264000037685037,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-017&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001675-3e9f412aa7f79449&quot;,
+      &quot;pfpb-00447821009984-f099c9d23f87a421&quot;,
+      &quot;pfpb-00447821004249-f1de49cec5c321a5&quot;,
+      &quot;pfpb-05284619000199-f75b07bee438b8d1&quot;,
+      &quot;pfpb-13745936000193-6f309d5ee26ad68c&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1297,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 434.02690000948496,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-018&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001675-3e9f412aa7f79449&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 248,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 7.657699985429645,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-020-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.171499993186444,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-021&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12028058000122-06de722a43258cd0&quot;,
+      &quot;pfpb-07807849000110-40336b194b46a1e5&quot;,
+      &quot;pfpb-00447821009712-bf28d710aa28ac5a&quot;,
+      &quot;pfpb-06626253053352-088aec661869d0d3&quot;,
+      &quot;pfpb-09250146000160-2b2d83b9ac50df45&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1300,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 462.4103000096511,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-022&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12028058000122-06de722a43258cd0&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 259,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.7935000145807862,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-023&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-07393162000186-f7051d5cc80d678b&quot;,
+      &quot;pfpb-07098159000130-1e5cca0d494b15ff&quot;,
+      &quot;pfpb-00447821015798-96b73b30c04d6078&quot;,
+      &quot;pfpb-00447821010133-bf59796e3299e205&quot;,
+      &quot;pfpb-05284619000199-f75b07bee438b8d1&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1273,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 551.8466000212356,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-024&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-07393162000186-f7051d5cc80d678b&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 253,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.5174999793525785,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-026-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 4.1899999778252095,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-028-EXCL&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 5.311099987011403,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-0&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;unavailable_info&quot;,
+    &quot;status&quot;: &quot;unavailable_info&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 1.2990999966859818,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-1&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;missing_location&quot;,
+    &quot;status&quot;: &quot;missing_location&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 1.0467999964021146,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-2&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;unavailable_info&quot;,
+    &quot;status&quot;: &quot;unavailable_info&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 3.2756000000517815,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-3&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 2.877099992474541,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-dev-NEG-4&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;no_results&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 513.8567000103649,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-001&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-97536452000124-a3ed2874b8a467f1&quot;,
+      &quot;pfpb-61585865035028-7b2924100867a578&quot;,
+      &quot;pfpb-05290365000111-9ba5e67c275deac8&quot;,
+      &quot;pfpb-00447821006616-65d8c76a9bc6361d&quot;,
+      &quot;pfpb-00329870000109-5e204176a91b682f&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1262,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 501.7656999989413,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-002&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03730556000121-2191e34652392b4f&quot;,
+      &quot;pfpb-04493929000150-c88e78876127d4b7&quot;,
+      &quot;pfpb-07628809000101-1d37031808a11e79&quot;,
+      &quot;pfpb-17878743000161-a6795fb1a89b69bf&quot;,
+      &quot;pfpb-08692807000144-19886cf475a7d5ea&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1295,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 513.1123999890406,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-003&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00714113000159-f53c3250f08e90c5&quot;,
+      &quot;pfpb-07304319000150-b9510e3e19282fba&quot;,
+      &quot;pfpb-00570432000138-9e053d0eff2fd8d5&quot;,
+      &quot;pfpb-26439067000110-f6695634c028e10d&quot;,
+      &quot;pfpb-01276256001160-920c5d26efab3ab5&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1302,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 509.88550001056865,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-004&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-10526354000128-392e0da42e61cc36&quot;,
+      &quot;pfpb-08606173000160-52aa6daa4f0023e4&quot;,
+      &quot;pfpb-07098159000130-1e5cca0d494b15ff&quot;,
+      &quot;pfpb-07351986000193-4b32c5890fafc4d6&quot;,
+      &quot;pfpb-15426586000128-c0fefa42506cec8a&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1284,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 504.8313000006601,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-005&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-11454189000109-9565b544c9f2fb1a&quot;,
+      &quot;pfpb-00447821003781-7d1de10e13f1219d&quot;,
+      &quot;pfpb-01276256000601-0c2861ce2157fafa&quot;,
+      &quot;pfpb-09033940000151-e09b7b1a8c103211&quot;,
+      &quot;pfpb-01276256002809-bff10a4c34d77b99&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1279,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 518.5825000226032,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-006&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00372383000200-05012375b5cc6af1&quot;,
+      &quot;pfpb-00372383000471-8fd19461777c9b7f&quot;,
+      &quot;pfpb-00447821001495-9453b58d3428e5cf&quot;,
+      &quot;pfpb-00372383000803-a79a1f65f2e190e0&quot;,
+      &quot;pfpb-00372383000986-42b49af90b8cb079&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1298,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 514.929500001017,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-007&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256002302-5426fd4f584a04db&quot;,
+      &quot;pfpb-97536452000124-a3ed2874b8a467f1&quot;,
+      &quot;pfpb-61585865033831-5309d7fab0ea8923&quot;,
+      &quot;pfpb-61585865035028-7b2924100867a578&quot;,
+      &quot;pfpb-61585865032940-2b66d580abff595c&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 0.5,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1246,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 616.392399999313,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-008&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-08976463000103-fe0449772677ec5d&quot;,
+      &quot;pfpb-12021288000160-8fcfffbefa5c61bf&quot;,
+      &quot;pfpb-11042607000150-7f5ac95f927444d8&quot;,
+      &quot;pfpb-10926199000137-8d588c87d6b91cae&quot;,
+      &quot;pfpb-03556637000157-832fdf75025c6061&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1282,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 466.8880999961402,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-009&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-38043113000147-3462c7373bfc3b98&quot;,
+      &quot;pfpb-02006666000182-ef6f56f298d6a476&quot;,
+      &quot;pfpb-06223578000193-fce717f571687f04&quot;,
+      &quot;pfpb-19376483000151-3af94d38e8f13adc&quot;,
+      &quot;pfpb-17661409000151-7490ddb675a8b893&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1253,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 440.5554999830201,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-010&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-12091996000177-98b24a19cd428cff&quot;,
+      &quot;pfpb-09488068000136-8d2263d925928465&quot;,
+      &quot;pfpb-11723450000129-c7271f257bb9ddab&quot;,
+      &quot;pfpb-10926199000137-8d588c87d6b91cae&quot;,
+      &quot;pfpb-00447821006888-531b1b0ca86fe407&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1290,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 402.57829998154193,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-011&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-04493929000150-c88e78876127d4b7&quot;,
+      &quot;pfpb-07628809000101-1d37031808a11e79&quot;,
+      &quot;pfpb-17878743000161-a6795fb1a89b69bf&quot;,
+      &quot;pfpb-00447821009631-034764d35a73623a&quot;,
+      &quot;pfpb-03730556000121-2191e34652392b4f&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1327,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 746.6930999944452,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-012&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001675-3e9f412aa7f79449&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 248,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 441.9603999995161,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-013&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256002213-7aef8967357bb2a7&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 252,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 381.9208999921102,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-014&quot;,
+    &quot;ranked&quot;: true,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-01276256001403-67b7ff2d3f7bf02c&quot;,
+      &quot;pfpb-01276256001756-d5634656b7bf9646&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 1.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 506,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 580.8947999903467,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-015&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-04469449000154-0d96340c7b693065&quot;,
+      &quot;pfpb-04620919000139-c974817668f8fc07&quot;,
+      &quot;pfpb-05489488000186-2896aca34680e1de&quot;,
+      &quot;pfpb-01276256000199-c6a3c2457e558348&quot;,
+      &quot;pfpb-01276256000350-8fb3e57e3fb3e582&quot;
+    ],
+    &quot;hit1&quot;: true,
+    &quot;hit3&quot;: true,
+    &quot;mrr5&quot;: 1.0,
+    &quot;recall5&quot;: 0.17857142857142858,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1264,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 14.969399984693155,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-016&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;matched&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: 0.0,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: true,
+    &quot;context_tokens&quot;: 1,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 2.484500000718981,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-1&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00447821008902-25b5f8a3524949fb&quot;,
+      &quot;pfpb-00447821010133-bf59796e3299e205&quot;,
+      &quot;pfpb-11278502000103-0b94d712640a77ec&quot;,
+      &quot;pfpb-03575434000108-525a6f2468e0df0f&quot;,
+      &quot;pfpb-00447821012268-fc1604916eb862df&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1269,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 403.8296999933664,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-2&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00841924000110-209b205a388057a3&quot;,
+      &quot;pfpb-10259805000108-f3674b171830d039&quot;,
+      &quot;pfpb-61585865042741-8cc3dce5400f6411&quot;,
+      &quot;pfpb-00447821007183-619b87a13fae7d6d&quot;,
+      &quot;pfpb-07331331000153-eb0e569abc867980&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1317,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 408.1455999985337,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-3&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-00372383001010-c0df81c5941d2ab9&quot;,
+      &quot;pfpb-00570531000110-56abe4b89e68f84e&quot;,
+      &quot;pfpb-00841924000110-209b205a388057a3&quot;,
+      &quot;pfpb-07773909000121-9a9b3ccf33d3be1c&quot;,
+      &quot;pfpb-00372383000986-42b49af90b8cb079&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1304,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 438.05860000429675,
+    &quot;error&quot;: null
+  },
+  {
+    &quot;case_id&quot;: &quot;PFPB-exp-NEG-4&quot;,
+    &quot;ranked&quot;: false,
+    &quot;expected_status&quot;: &quot;no_results&quot;,
+    &quot;status&quot;: &quot;matched&quot;,
+    &quot;retrieved_ids&quot;: [
+      &quot;pfpb-03283251000119-2aba903ace28da11&quot;,
+      &quot;pfpb-61585865043632-eec2768a23465a60&quot;,
+      &quot;pfpb-00838789000154-90afabdfcb86a5c2&quot;,
+      &quot;pfpb-00447821010214-0e11fc9815bc6804&quot;,
+      &quot;pfpb-02010627000159-c53fa0afd155fcd6&quot;
+    ],
+    &quot;hit1&quot;: false,
+    &quot;hit3&quot;: false,
+    &quot;mrr5&quot;: 0,
+    &quot;recall5&quot;: null,
+    &quot;filter_ok&quot;: true,
+    &quot;structured_ok&quot;: true,
+    &quot;status_ok&quot;: false,
+    &quot;context_tokens&quot;: 1293,
+    &quot;leaked_ids&quot;: [],
+    &quot;elapsed_ms&quot;: 485.04050000337884,
+    &quot;error&quot;: null
+  }
+]</pre></details><script>    (function initColorSchemeToggle() {
+      const STORAGE_KEY = "remedia_color_scheme";
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      const btn = document.getElementById("themeToggle");
+      if (!meta || !btn) return;
+
+      const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
+      function systemScheme() {
+        return darkMql.matches ? "dark" : "light";
+      }
+      function readStored() {
+        try {
+          const val = localStorage.getItem(STORAGE_KEY);
+          return val === "light" || val === "dark" ? val : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function renderedScheme() {
+        return readStored() || systemScheme();
+      }
+
+      btn.addEventListener("click", () => {
+        const target = renderedScheme() === "dark" ? "light" : "dark";
+        const sys = systemScheme();
+        try {
+          if (target !== sys) {
+            localStorage.setItem(STORAGE_KEY, target);
+            meta.content = target;
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+            meta.content = "light dark";
+          }
+        } catch (e) {
+          meta.content = target;
+        }
+      });
+
+      window.addEventListener("storage", (ev) => {
+        if (ev.key === STORAGE_KEY) {
+          meta.content =
+            ev.newValue === "light" || ev.newValue === "dark" ? ev.newValue : "light dark";
+        }
+      });
+    })();</script></html>

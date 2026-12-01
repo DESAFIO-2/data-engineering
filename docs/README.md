@@ -61,4 +61,6 @@
 
 - [SPEC-13: ingestão, atualização e curadoria](specs/SPEC-13-pfpb-ingestao-atualizacao-curadoria-releases.md)
 - [SPEC-14: recuperação e avaliação](specs/SPEC-14-pfpb-recuperacao-hibrida-avaliacao.md)
-- [Guia operacional PFPB](guias/guia-pfpb.md) — lote candidato pendente; portação para development separada.
+- [SPEC-15: integração na página de Farmácias do aplicativo](specs/SPEC-15-pfpb-integracao-pagina-farmacias.md)
+- [Avaliação comparativa RAG PFPB (`dev` e `test` formais congelados)](reports/pfpb/avaliacao-comparativa-rag-pfpb.md)
+- [Guia operacional PFPB](guias/guia-pfpb.md) — release Gold `pfpb-v1-aprovado-2026-12-01` publicado; portação para development separada.

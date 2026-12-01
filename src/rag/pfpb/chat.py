@@ -114,8 +114,7 @@ def reply(question: str, cache: dict[str, Any]) -> str | None:
 
 
 def _rules_reply(question: str, env: dict[str, str]) -> str:
-    from rag.consolidated.complementary_index import ComplementaryRelease
-    from rag.consolidated.complementary_search import search_complementary
+    from importlib import import_module
 
     path = Path(
         env.get(
@@ -126,9 +125,14 @@ def _rules_reply(question: str, env: dict[str, str]) -> str:
     path = path if path.is_absolute() else ROOT / path
     if not (path / "release.json").exists():
         return "Regras e documentos: release complementar aprovado não está disponível."
-    rules = search_complementary(
+    try:
+        comp_index = import_module("rag.consolidated.complementary_index")
+        comp_search = import_module("rag.consolidated.complementary_search")
+    except ModuleNotFoundError:
+        return "Regras e documentos: módulo complementar não está disponível."
+    rules = comp_search.search_complementary(
         question,
-        ComplementaryRelease.load(path),
+        comp_index.ComplementaryRelease.load(path),
         strategy="lexical",
         explicit_filters={"canal_servico": "farmacia_popular"},
     )
