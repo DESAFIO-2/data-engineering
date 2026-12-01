@@ -19,6 +19,10 @@ data/vectorstore/chroma/*
 data/vectorstore/chroma/consolidated/*
 !data/vectorstore/chroma/consolidated/.gitignore
 !data/vectorstore/chroma/consolidated/*.dvc
+!data/vectorstore/chroma/pfpb/
+data/vectorstore/chroma/pfpb/*
+!data/vectorstore/chroma/pfpb/.gitignore
+!data/vectorstore/chroma/pfpb/*.dvc
 
 # Dados locais reconstruiveis por camada
 data/bronze/*
