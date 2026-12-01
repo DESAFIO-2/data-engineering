@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  __HEAD__
+  <title>RemedIA — Painel Visual de Validação Humana (PFPB · DF)</title>
+  <style>
+    __CSS__
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .brand h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .kpi-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .kpi-item strong {
+      color: var(--ink);
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    .kpi-item.kpi-pending strong { color: var(--pending); }
+    .kpi-item.kpi-ok strong { color: var(--ok); }
+    .kpi-item.kpi-accent strong { color: var(--accent); }
+    .kpi-item.kpi-warn strong { color: var(--warn); }
+    .kpi-item.kpi-danger strong { color: var(--danger); }
+
+    .toolbar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input, select, textarea, button, .btn-label {
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+    input[type="text"], input[type="url"], input[type="tel"], input:not([type]), select {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--control-border);
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+    button, .btn-label {
+      cursor: pointer;
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    button:hover, .btn-label:hover {
+      background: var(--surface-subtle);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+    }
+    .btn-ghost:hover {
+      color: var(--ink);
+    }
+    .btn-primary {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .btn-primary:hover {
+      background: var(--surface-subtle);
+    }
+    .btn-approve { border-color: var(--ok); color: var(--ok); }
+    .btn-approve:hover { background: var(--ok-soft); }
+    .btn-correct { border-color: var(--accent); color: var(--accent); }
+    .btn-correct:hover { background: var(--accent-soft); }
+    .btn-suspend { border-color: var(--warn); color: var(--warn); }
+    .btn-suspend:hover { background: var(--warn-soft); }
+    .btn-reject { border-color: var(--danger); color: var(--danger); }
+    .btn-reject:hover { background: var(--danger-soft); }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 280px 1fr 1.15fr;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .sidebar {
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-summary {
+      padding: 8px 14px;
+      font-size: 11px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    .section-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      border-left: 2px solid transparent;
+      cursor: pointer;
+    }
+    .section-item:hover {
+      background: var(--surface-subtle);
+    }
+    .section-item.active {
+      background: var(--surface-subtle);
+      border-left-color: var(--accent);
+    }
+    .sec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .sec-id {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .tag-alert {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--warn);
+      margin-left: 4px;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      font-family: var(--mono);
+      padding: 1px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge-approved, .badge-corrected {
+      color: var(--ok);
+      background: var(--ok-soft);
+      border-color: var(--ok);
+    }
+    .badge-pending {
+      color: var(--pending);
+      background: var(--pending-soft);
+      border-color: var(--pending);
+    }
+    .badge-suspended, .badge-modified, .badge-missing_from_source {
+      color: var(--warn);
+      background: var(--warn-soft);
+      border-color: var(--warn);
+    }
+    .badge-rejected {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+    .badge-added, .badge-unchanged {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .sec-title {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+    .sec-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pane {
+      overflow-y: auto;
+      padding: 16px 20px 28px;
+      border-right: 1px solid var(--border);
+    }
+    .pane:last-child {
+      border-right: none;
+    }
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .pane-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .provenance-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .provenance-row a {
+      word-break: break-all;
+    }
+    .meta-disclosure {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      font-size: 11.5px;
+    }
+    .meta-disclosure summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .meta-disclosure-body {
+      margin-top: 8px;
+      display: grid;
+      gap: 6px;
+    }
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: baseline;
+    }
+    .meta-line span {
+      color: var(--muted);
+      font-size: 11px;
+      min-width: 145px;
+    }
+    .meta-line code, .mono {
+      font-family: var(--mono);
+      font-size: 11px;
+      word-break: break-all;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field-span-2 {
+      grid-column: span 2;
+    }
+    .field-span-3 {
+      grid-column: 1 / -1;
+    }
+    .field-group label, .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    .field-group select, .field-group input {
+      width: 100%;
+    }
+    .readonly-pill {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .subhead {
+      margin: 16px 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .alert-banner {
+      background: var(--warn-soft);
+      border-left: 3px solid var(--warn);
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .code-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    textarea.editor {
+      width: 100%;
+      min-height: 110px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--control-border);
+      border-radius: 6px;
+      padding: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .kv-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .kv-table th, .kv-table td {
+      text-align: left;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .kv-table tr:last-child th, .kv-table tr:last-child td {
+      border-bottom: none;
+    }
+    .kv-table th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 11px;
+      width: 138px;
+      background: var(--surface-subtle);
+    }
+    .kv-table td {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      word-break: break-word;
+    }
+    .diff-row-changed {
+      background: var(--accent-soft);
+    }
+    .child-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .child-header {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .child-body {
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .decision-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .decision-inputs {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+    }
+    .decision-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .status-toast {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 500;
+    }
+    .status-toast.is-error {
+      color: var(--danger);
+    }
+    .status-toast.is-warn {
+      color: var(--warn);
+    }
+    .empty-note {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--warn);
+      background: var(--warn-soft);
+    }
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink);
+      padding: 6px 0;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 980px) {
+      body {
+        height: auto;
+        overflow: auto;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .sidebar {
+        max-height: 280px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .field-grid,
+      .field-grid-2,
+      .decision-inputs {
+        grid-template-columns: 1fr;
+      }
+      .field-span-2,
+      .field-span-3 {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-tag">RemedIA · HITL</span>
+      <h1>Painel Visual de Validação Humana — PFPB (DF)</h1>
+    </div>
+    <div class="header-right">
+      <div class="kpi-strip" aria-label="Resumo da revisão">
+        <span class="kpi-item"><strong id="kpiTotal">0</strong> cadastros</span>
+        <span class="kpi-item kpi-pending"><strong id="kpiPending">0</strong> pendentes</span>
+        <span class="kpi-item kpi-ok"><strong id="kpiApproved">0</strong> aprovados</span>
+        <span class="kpi-item kpi-accent"><strong id="kpiCorrected">0</strong> corrigidos</span>
+        <span class="kpi-item kpi-warn"><strong id="kpiSuspended">0</strong> suspensos</span>
+        <span class="kpi-item kpi-danger"><strong id="kpiRejected">0</strong> rejeitados</span>
+        <span class="kpi-item kpi-warn"><strong id="kpiIssues">0</strong> inconsistências</span>
+      </div>
+      __TOGGLE__
+    </div>
+  </header>
+
+  <p id="batchSummary" style="margin:8px 20px;color:var(--muted)"></p>
+  <details style="margin:8px 20px"><summary>Comparação com o lote anterior</summary>
+    <p>Ausências são apresentadas apenas para conferência e não integram o lote atual.</p>
+    <div id="batchDifferences"></div>
+  </details>
+  <div class="toolbar">
+    <div class="filters">
+      <input type="text" id="q" aria-label="Buscar estabelecimento" placeholder="Buscar nome, endereço ou CNPJ..." style="width:220px" />
+      <select id="ra" aria-label="Filtrar por RA"><option value="">Todas as RAs</option></select>
+      <select id="status" aria-label="Filtrar por status">
+        <option value="">Todos os status</option>
+        <option value="pending">Pendentes</option>
+        <option value="approved">Aprovados</option>
+        <option value="corrected">Corrigidos</option>
+        <option value="suspended">Suspensos</option>
+        <option value="rejected">Rejeitados</option>
+      </select>
+      <select id="change" aria-label="Filtrar por alteração">
+        <option value="">Todas as alterações</option>
+        <option value="added">added</option>
+        <option value="modified">modified</option>
+        <option value="unchanged">unchanged</option>
+        <option value="missing_from_source">missing_from_source</option>
+      </select>
+      <select id="issue" aria-label="Filtrar por inconsistência">
+        <option value="">Com ou sem inconsistência</option>
+        <option value="__any__">Qualquer inconsistência</option>
+      </select>
+      <label style="font-size:12px;color:var(--muted)">
+        Revisor
+        <input type="text" id="globalReviewer" value="Jhiovana" placeholder="Seu nome" style="width:120px;margin-left:4px" />
+      </label>
+    </div>
+    <div class="filters">
+      <span id="message" class="status-toast" role="status" aria-live="polite"></span>
+      <button type="button" class="btn-primary" id="btnNextPending" title="Ir para o próximo registro pendente">
+        Próximo pendente
+      </button>
+      <button type="button" class="btn-ghost" id="export">Exportar JSON</button>
+      <label class="btn-label btn-ghost" for="import" title="Importar arquivo decisoes-revisao.json">
+        Importar JSON
+        <input type="file" id="import" class="visually-hidden" accept="application/json" />
+      </label>
+      <button type="button" class="btn-ghost" id="exportCsv">Exportar CSV</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Lista de estabelecimentos">
+      <div class="sidebar-summary" id="sidebarCount">0 exibidos</div>
+      <div id="list"></div>
+    </aside>
+
+    <section class="pane" id="originPane" aria-label="Origem e Comparação">
+      <div class="pane-header">
+        <span class="pane-title">1. Origem · Planilha &amp; Histórico</span>
+        <span id="changeBadge" class="badge badge-added">ADDED</span>
+      </div>
+
+      <div class="provenance-row">
+        <a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">-</a>
+        <a id="publicationLink" target="_blank" rel="noopener noreferrer">Página de publicação</a>
+        <span id="sheetRef" class="mono" style="color:var(--muted)">-</span>
+      </div>
+
+      <div class="provenance-row">
+        <a id="mapsLink" href="#" target="_blank" rel="noopener noreferrer">Abrir consulta no Google Maps</a>
+        <span id="sourceDate" class="mono" style="color:var(--muted)">-</span>
+      </div>
+
+      <details class="meta-disclosure">
+        <summary>Hashes SHA-256 e Rastreabilidade (Origem)</summary>
+        <div class="meta-disclosure-body">
+          <div class="meta-line"><span>establishment_id</span><code id="metaId">-</code></div>
+          <div class="meta-line"><span>xlsx_sha256</span><code id="metaXlsxSha">-</code></div>
+          <div class="meta-line"><span>content_sha256</span><code id="metaContentSha">-</code></div>
+          <div class="meta-line"><span>input_content_sha256</span><code id="metaInputSha">-</code></div>
+          <div class="meta-line"><span>source_collected_at</span><code id="metaCollected">-</code></div>
+        </div>
+      </details>
+
+      <h2 class="subhead">Células Originais (Planilha XLSX)</h2>
+      <table class="kv-table" id="cellsTable"></table>
+
+      <h2 class="subhead">Comparação · Original × Normalizado × Versão Anterior</h2>
+      <table class="kv-table" id="comparisonTable"></table>
+
+      <details class="meta-disclosure" style="margin-top:12px">
+        <summary>Versão anteriormente aprovada (JSON bruto)</summary>
+        <div class="code-box" id="previous" style="margin-top:8px"></div>
+      </details>
+    </section>
+
+    <section class="pane" id="curationPane" aria-label="Cadastro Normalizado e Decisão">
+      <div class="pane-header">
+        <span class="pane-title">2. Cadastro Normalizado &amp; Decisão</span>
+        <span id="currentDecisionBadge" class="badge badge-pending">PENDING</span>
+      </div>
+
+      <div id="issueBanner" class="alert-banner" style="display:none"></div>
+
+
+      <div class="field-grid">
+        <div class="field-group">
+          <label>CNPJ (oficial)</label>
+          <div class="readonly-pill" id="roCnpj">-</div>
+        </div>
+        <div class="field-group">
+          <label>Bairro original</label>
+          <div class="readonly-pill" id="roBairro">-</div>
+        </div>
+        <div class="field-group">
+          <label>Operação (active)</label>
+          <div class="readonly-pill" id="roActive">null</div>
+        </div>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="field-group field-span-2">
+          <label for="editName">Nome fantasia / estabelecimento</label>
+          <input type="text" id="editName" />
+          <small>Não confundir com a Razão social informada na planilha. Preencha somente quando houver evidência do nome comercial.</small>
+        </div>
+        <div class="field-group field-span-2">
+          <label for="editRazaoSocial">Razão social (informada na planilha)</label>
+          <input type="text" id="editRazaoSocial" />
+          <small>Denominação jurídica; pode ser diferente do nome comercial.</small>
+        </div>
+        <div class="field-group field-span-2">
+          <label for="editAddress">Endereço normalizado</label>
+          <input type="text" id="editAddress" />
+        </div>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-group">
+          <label for="editRa">RA canônica</label>
+          <select id="editRa"><option value="">(não mapeada / null)</option></select>
+        </div>
+        <div class="field-group">
+          <label for="editSubarea">Subárea</label>
+          <input type="text" id="editSubarea" placeholder="Ex.: Asa Norte" />
+        </div>
+        <div class="field-group">
+          <label for="editPhone">Telefone</label>
+          <input type="tel" id="editPhone" placeholder="Ex.: (61) 99999-9999" />
+          <small>Preenchimento manual; vazio permanece null. Informe o DDD.</small>
+        </div>
+        <div class="field-group">
+          <label for="editCep">CEP (8 dígitos)</label>
+          <input type="text" id="editCep" placeholder="Ex.: 70000000" maxlength="9" />
+        </div>
+        <div class="field-group">
+          <label for="editLat">Latitude</label>
+          <input type="text" id="editLat" placeholder="null" />
+        </div>
+        <div class="field-group">
+          <label for="editLng">Longitude</label>
+          <input type="text" id="editLng" placeholder="null" />
+        </div>
+        <div class="field-group">
+          <label for="editCoordPrecision">Precisão da coordenada</label>
+          <select id="editCoordPrecision">
+            <option value="">null</option>
+            <option value="oficial">oficial</option>
+            <option value="geocoded_address">geocoded_address</option>
+            <option value="geocoded_cep">geocoded_cep</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="editCoordSource">Origem da coordenada</label>
+          <input type="text" id="editCoordSource" placeholder="Ex.: planilha_oficial" />
+        </div>
+        <div class="field-group">
+          <label>Conferência de coordenada</label>
+          <label class="check-inline">
+            <input type="checkbox" id="editCoordVerified" />
+            <span>coord_verified</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="editMapsUrl">Link do Google Maps</label>
+        <input type="url" id="editMapsUrl" placeholder="https://www.google.com/maps/..." />
+        <small id="mapsStatus">Busca textual — localização não verificada</small>
+        <div><a id="editMapsOpen" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
+        <button type="button" id="regenerateMaps">Gerar busca pelo nome e endereço</button></div>
+      </div>
+      <div class="decision-box">
+        <div class="decision-inputs">
+          <div class="field-group">
+            <label for="reviewer">Revisor(a)</label>
+            <input type="text" id="reviewer" placeholder="Nome do revisor" />
+          </div>
+          <div class="field-group">
+            <label for="rationale">Justificativa de auditoria</label>
+            <input type="text" id="rationale" placeholder="Motivo objetivo da decisão..." />
+          </div>
+        </div>
+        <div class="field-group" id="missingGroup" style="display:none;margin-top:8px">
+          <label for="missing">Ação para ausência na fonte (missing_from_source)</label>
+          <select id="missing">
+            <option value="">Selecione a ação...</option>
+            <option value="keep_with_caveat">Manter com ressalva (keep_with_caveat)</option>
+            <option value="exclude">Excluir / suspender (exclude)</option>
+          </select>
+        </div>
+        <div class="decision-actions">
+          <button type="button" class="btn-approve" id="btnApprove">Aprovar</button>
+          <button type="button" class="btn-correct" id="btnCorrect">Corrigir cadastro</button>
+          <button type="button" class="btn-suspend" id="btnSuspend">Suspender</button>
+          <button type="button" class="btn-reject" id="btnReject">Rejeitar</button>
+          <button type="button" class="btn-ghost" id="btnResetFields">Restaurar campos</button>
+        </div>
+      </div>
+
+      <h2 class="subhead">Chunk de Recuperação (1:1)</h2>
+      <div id="chunkPreview"></div>
+
+      <details class="meta-disclosure">
+        <summary>Correções JSON (sincronizado com o formulário)</summary>
+        <div class="meta-disclosure-body">
+          <textarea id="corrections" class="editor" aria-label="Objeto JSON de correções">{}</textarea>
+        </div>
+      </details>
+
+      <details class="meta-disclosure">
+        <summary>Metadados completos do registro (JSON)</summary>
+        <div class="code-box" id="meta" style="margin-top:8px"></div>
+      </details>
+      <section class="decision-box" aria-label="Sugestão de revisão" style="margin-top:20px">
+        <h2 class="subhead">Sugestão de revisão</h2>
+        <p><strong>Ação sugerida:</strong> <span id="suggestedAction"></span></p>
+        <p><strong>Motivo:</strong> <span id="suggestedReason"></span></p>
+        <p><strong>Correção proposta:</strong></p>
+        <pre class="code-box" id="suggestedCorrections"></pre>
+        <small>Apenas para consulta. Confira os dados e use um dos botões de decisão acima.</small>
+      </section>
+    </section>
+  </div>
+
+  <script id="payload" type="application/json">__STATE__</script>
+  <script>
+    const state = JSON.parse(document.getElementById("payload").textContent);
+    const $ = id => document.getElementById(id);
+    let selected = null;
+    let filteredRows = [];
+    let manualJsonOverride = false;
+    const ACTION_LABELS = {approved:"Aprovar",corrected:"Corrigir",suspended:"Suspender",rejected:"Rejeitar"};
+    let manualMaps = false;
+
+    const ISSUE_LABELS = {
+      unmapped_ra: "RA não mapeada (permanecerá null até revisão)",
+      invalid_cnpj: "CNPJ inválido (dígitos verificadores)",
+      incomplete_address_or_name: "Nome ou endereço incompleto",
+      invalid_coordinates: "Coordenadas inválidas ou fora do DF",
+      invalid_coord_precision: "Precisão da coordenada inválida",
+      invalid_coord_verification: "coord_verified inconsistente",
+      missing_coord_source: "Origem da coordenada ausente",
+      missing_coord_collection_date: "Data de coleta da coordenada ausente",
+      invalid_cep: "CEP inválido",
+      invalid_ra: "RA fora da tabela oficial de aliases",
+      possible_test_establishment: "Possível estabelecimento de teste/homologação (avaliar exclusão)"
+    };
+
+    function esc(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setToast(msg, tone) {
+      const el = $("message");
+      el.textContent = msg;
+      el.className = "status-toast" + (tone === "error" ? " is-error" : tone === "warn" ? " is-warn" : "");
+    }
+
+    function recordStatus(r) {
+      return state.decisions[r.establishment_id]?.status || "pending";
+    }
+
+    function cleanStr(val) {
+      return String(val ?? "").trim().replace(/\s+/g, " ");
+    }
+
+    function canonicalRas() {
+      const set = new Set(state.ras || []);
+      for (const r of state.rows) {
+        if (r.ra_canonica) set.add(r.ra_canonica);
+      }
+      return [...set].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    }
+
+    function initFilters() {
+      const batchDate = state.batch?.source?.source_declared_updated_at || "-";
+      const diff = state.differences || {};
+      const baselineDate = diff.baseline_source?.source_declared_updated_at;
+      $("batchSummary").textContent = `Fonte: ${batchDate.split("-").reverse().join("/")} · ${state.rows.length} registros DF`
+        + (baselineDate ? ` · Comparação com ${baselineDate.split("-").reverse().join("/")}: ${(diff.added_cnpjs || []).length} CNPJs incluídos, ${(diff.missing_cnpjs || []).length} ausentes` : "");
+      $("batchDifferences").innerHTML = `<p><strong>CNPJs incluídos:</strong> ${esc((diff.added_cnpjs || []).join(", ") || "nenhum")}</p>`
+        + `<strong>Ausentes:</strong><ul>${(diff.missing_records || []).map(r => `<li>${esc(r.cnpj_digits)} — ${esc(r.name)}</li>`).join("") || "<li>nenhum</li>"}</ul>`;
+      const ras = canonicalRas();
+      for (const ra of ras) {
+        $("ra").add(new Option(ra, ra));
+        $("editRa").add(new Option(ra, ra));
+      }
+      const issues = new Set();
+      for (const r of state.rows) {
+        for (const flag of (r.inconsistencies || [])) issues.add(flag);
+      }
+      for (const flag of [...issues].sort()) {
+        $("issue").add(new Option(flag, flag));
+      }
+      const savedReviewer = localStorage.getItem("remedia_pfpb_reviewer");
+      $("globalReviewer").value = savedReviewer || state.default_reviewer || "Jhiovana";
+    }
+
+    function updateKPIs() {
+      const counts = { total: state.rows.length, pending: 0, approved: 0, corrected: 0, suspended: 0, rejected: 0, issues: 0 };
+      for (const r of state.rows) {
+        const st = recordStatus(r);
+        if (counts[st] !== undefined) counts[st]++;
+        if ((r.inconsistencies || []).length > 0) counts.issues++;
+      }
+      $("kpiTotal").textContent = counts.total;
+      $("kpiPending").textContent = counts.pending;
+      $("kpiApproved").textContent = counts.approved;
+      $("kpiCorrected").textContent = counts.corrected;
+      $("kpiSuspended").textContent = counts.suspended;
+      $("kpiRejected").textContent = counts.rejected;
+      $("kpiIssues").textContent = counts.issues;
+    }
+
+    function drawList() {
+      const q = $("q").value.trim().toLocaleLowerCase();
+      const fRa = $("ra").value;
+      const fStatus = $("status").value;
+      const fChange = $("change").value;
+      const fIssue = $("issue").value;
+
+      filteredRows = state.rows.filter(r => {
+        if (q) {
+          const hay = `${r.name} ${r.address} ${r.cnpj_digits} ${r.bairro_original || ""} ${r.ra_canonica || ""}`.toLocaleLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (fRa && r.ra_canonica !== fRa) return false;
+        if (fStatus && recordStatus(r) !== fStatus) return false;
+        if (fChange && r.change_type !== fChange) return false;
+        if (fIssue === "__any__" && !(r.inconsistencies || []).length) return false;
+        if (fIssue && fIssue !== "__any__" && !(r.inconsistencies || []).includes(fIssue)) return false;
+        return true;
+      });
+
+      $("sidebarCount").textContent = `${filteredRows.length} de ${state.rows.length} exibidos`;
+
+      const listEl = $("list");
+      const frag = document.createDocumentFragment();
+      for (const r of filteredRows) {
+        const st = recordStatus(r);
+        const isActive = selected && selected.establishment_id === r.establishment_id;
+        const item = document.createElement("div");
+        item.className = "section-item" + (isActive ? " active" : "");
+        item.tabIndex = 0;
+        item.setAttribute("role", "button");
+        if (isActive) item.setAttribute("aria-current", "true");
+        item.onclick = () => choose(r);
+        item.onkeydown = ev => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            choose(r);
+          }
+        };
+        const hasIssue = (r.inconsistencies || []).length > 0;
+        const alertTag = hasIssue ? '<span class="tag-alert">alerta</span>' : "";
+        const raLabel = r.ra_canonica ? (r.subarea ? `${r.ra_canonica} · ${r.subarea}` : r.ra_canonica) : "RA não mapeada";
+        item.innerHTML = `
+          <div class="sec-top">
+            <span class="sec-id">${esc(r.cnpj_digits)}${alertTag}</span>
+            <span class="badge badge-${esc(st)}">${esc(st)}</span>
+          </div>
+          <div class="sec-title">${esc(r.name)}</div>
+          <div class="sec-meta">
+            <span>${esc(raLabel)}</span>
+            <span>· Linha ${esc(r.source_row ?? "-")}</span>
+            <span>· ${esc(r.change_type || "added")}</span>
+          </div>
+        `;
+        frag.appendChild(item);
+      }
+      listEl.replaceChildren(frag);
+    }
+
+    function renderCellsTable(r) {
+      const cells = r.official?.cells || {};
+      const mapping = r.official?.column_mapping || {};
+      const value = (field, fallback) => cells[mapping[field]] ?? fallback ?? "-";
+      const rows = [
+        ["UF / Município", `${value("uf",r.official?.uf)} / ${value("municipio",r.official?.municipio)}`],
+        ["CNPJ", value("cnpj",r.cnpj_digits)],
+        ["Razão social / Farmácia", value("name",r.name)],
+        ["Endereço", value("address",r.address)],
+        ["Bairro original", value("bairro",r.bairro_original)]
+      ];
+      $("cellsTable").innerHTML = rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+    }
+
+    function renderComparisonTable(r, dec) {
+      const eff = effectiveRecord(r, dec?.corrections || {});
+      const prev = r.previous || null;
+      const fields = [
+        ["Nome", r.official?.cells?.[r.official?.column_mapping?.name] || r.name, eff.name, prev?.name],
+        ["Endereço", r.official?.cells?.[r.official?.column_mapping?.address] || r.address, eff.address, prev?.address],
+        ["Bairro / RA", r.bairro_original, eff.ra_canonica ? `${eff.ra_canonica}${eff.subarea ? " (" + eff.subarea + ")" : ""}` : "null", prev ? (prev.ra_canonica || "null") : "-"],
+        ["CEP", r.official?.item?.cep ?? "null", eff.cep_digits || "null", prev ? (prev.cep_digits || "null") : "-"],
+        ["Coordenadas", "null", eff.latitude != null ? `${eff.latitude}, ${eff.longitude} (${eff.coord_precision || "?"}, verified=${eff.coord_verified})` : "null", prev && prev.latitude != null ? `${prev.latitude}, ${prev.longitude}` : (prev ? "null" : "-")]
+      ];
+      const header = `<tr><th>Campo</th><td><strong>Original · Normalizado · Anterior</strong></td></tr>`;
+      const body = fields.map(([label, orig, norm, p]) => {
+        const changed = prev && String(norm) !== String(p);
+        return `<tr class="${changed ? "diff-row-changed" : ""}"><th>${esc(label)}</th><td><strong>Orig:</strong> ${esc(orig)}<br/><strong>Cand:</strong> ${esc(norm)}${prev ? `<br/><strong>Prev:</strong> ${esc(p)}` : ""}</td></tr>`;
+      }).join("");
+      $("comparisonTable").innerHTML = header + body;
+    }
+
+    function effectiveRecord(r, corrections) {
+      return Object.assign({}, r, corrections || {});
+    }
+
+    function buildChunkPreview(r, corrections, status) {
+      if (status === "rejected" || status === "suspended") {
+        $("chunkPreview").innerHTML = `<div class="empty-note">Registros com status <strong>${esc(status)}</strong> vão para <code>exclusions.jsonl</code> e não são indexados no BM25 nem no ChromaDB.</div>`;
+        return;
+      }
+      const eff = effectiveRecord(r, corrections);
+      const parts = ["Cadastro PFPB DF", eff.name, eff.address, eff.ra_canonica, eff.subarea, eff.bairro_original].filter(Boolean);
+      const uniqueParts = [...new Set(parts.map(String))];
+      const text = uniqueParts.join(" | ");
+      const estTokens = Math.ceil(text.length / 4);
+      $("chunkPreview").innerHTML = `
+        <div class="child-card">
+          <div class="child-header">
+            <span>${esc(r.establishment_id)}</span>
+            <span>~${estTokens} tokens (estimativa chars/4)</span>
+          </div>
+          <div class="child-body">${esc(text)}</div>
+        </div>
+      `;
+    }
+
+    function collectFormCorrections(r) {
+      const c = {};
+      const newName = cleanStr($("editName").value);
+      if (newName !== cleanStr(r.name)) c.name = newName;
+      const newRazaoSocial = cleanStr($("editRazaoSocial").value);
+      if (newRazaoSocial !== cleanStr(r.razao_social)) c.razao_social = newRazaoSocial || null;
+
+      const newAddr = cleanStr($("editAddress").value);
+      if (newAddr !== cleanStr(r.address)) c.address = newAddr;
+
+      const newRa = $("editRa").value || null;
+      if (newRa !== (r.ra_canonica || null)) {
+        c.ra_canonica = newRa;
+        c.ra_resolution_method = newRa ? "human_correction" : null;
+        c.ra_rule_reference = newRa ? "human_review_panel" : null;
+      }
+
+      const newSub = cleanStr($("editSubarea").value) || null;
+      if (newSub !== (r.subarea || null)) c.subarea = newSub;
+
+      const newPhone = cleanStr($("editPhone").value) || null;
+      if (newPhone !== (r.phone || null)) c.phone = newPhone;
+
+      const rawCep = $("editCep").value.replace(/\D/g, "");
+      const newCepDigits = rawCep ? rawCep : null;
+      if (newCepDigits !== (r.cep_digits || null)) {
+        c.cep_digits = newCepDigits;
+        c.cep = newCepDigits && newCepDigits.length === 8 ? `${newCepDigits.slice(0, 5)}-${newCepDigits.slice(5)}` : null;
+      }
+
+      const rawLat = $("editLat").value.trim();
+      const rawLng = $("editLng").value.trim();
+      const newLat = rawLat === "" ? null : Number(rawLat);
+      const newLng = rawLng === "" ? null : Number(rawLng);
+      if (newLat !== null && !Number.isFinite(newLat)) throw Error("Latitude deve ser um número válido.");
+      if (newLng !== null && !Number.isFinite(newLng)) throw Error("Longitude deve ser um número válido.");
+      if (newLat !== (r.latitude ?? null)) c.latitude = newLat;
+      if (newLng !== (r.longitude ?? null)) c.longitude = newLng;
+
+      const newPrec = $("editCoordPrecision").value || null;
+      if (newPrec !== (r.coord_precision || null)) c.coord_precision = newPrec;
+
+      const newSrc = cleanStr($("editCoordSource").value) || null;
+      if (newSrc !== (r.coord_source || null)) c.coord_source = newSrc;
+
+      const newVer = $("editCoordVerified").checked;
+      if (newVer !== Boolean(r.coord_verified)) c.coord_verified = newVer;
+
+      if ((c.latitude !== undefined || c.longitude !== undefined) && newLat !== null && !r.coord_collected_at_utc) {
+        c.coord_collected_at_utc = new Date().toISOString();
+      }
+      const maps = $("editMapsUrl").value.trim();
+      const mapsKind = manualMaps ? "manual" : "generated_search";
+      if (maps !== (r.google_maps_url || "")) c.google_maps_url = maps;
+      if (mapsKind !== (r.google_maps_url_kind || "generated_search")) c.google_maps_url_kind = mapsKind;
+      return c;
+    }
+
+    function generatedMapsUrl() {
+      const query = [cleanStr($("editName").value), cleanStr($("editAddress").value),
+                     selected?.bairro_original || "", $("editCep").value.replace(/\D/g,""), "DF Brasil"].join(" ");
+      const encoded = encodeURIComponent(query).replace(/[!'()*]/g,
+        c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+      return "https://www.google.com/maps/search/?api=1&query=" + encoded;
+    }
+
+    function mapsAllowed(value) {
+      try {
+        if (/[\s\\]/.test(value)) return false;
+        const u = new URL(value);
+        if (u.protocol !== "https:" || u.username || u.password || (u.port && u.port !== "443")) return false;
+        return (["google.com","www.google.com","google.com.br","www.google.com.br"].includes(u.hostname)
+                  && (u.pathname === "/maps" || u.pathname.startsWith("/maps/")))
+            || ["maps.google.com","maps.google.com.br","maps.app.goo.gl"].includes(u.hostname)
+            || u.hostname === "goo.gl" && u.pathname.startsWith("/maps/");
+      } catch { return false; }
+    }
+
+    function refreshMapsPreview() {
+      const value = $("editMapsUrl").value.trim();
+      for (const id of ["editMapsOpen","mapsLink"]) {
+        if (mapsAllowed(value)) $(id).href = value;
+        else $(id).removeAttribute("href");
+      }
+      $("mapsStatus").textContent = manualMaps
+        ? "Link inserido manualmente — não verifica coordenadas"
+        : "Busca textual — localização não verificada";
+    }
+
+    function syncFormToJson() {
+      if (!selected) return;
+      manualJsonOverride = false;
+      try {
+        if (!manualMaps) $("editMapsUrl").value = generatedMapsUrl();
+        refreshMapsPreview();
+        const c = collectFormCorrections(selected);
+        $("corrections").value = JSON.stringify(c, null, 2);
+        buildChunkPreview(selected, c, recordStatus(selected));
+      } catch (err) {
+        setToast(err.message || String(err), "warn");
+      }
+    }
+
+    function populateForm(r, dec) {
+      manualJsonOverride = false;
+      const corr = dec?.corrections || {};
+      const eff = effectiveRecord(r, corr);
+      $("roCnpj").textContent = r.cnpj_digits || "-";
+      $("roBairro").textContent = r.bairro_original || "-";
+      $("roActive").textContent = r.active === null ? "null (desconhecido)" : String(r.active);
+
+      const savedName = dec?.corrections?.name;
+      const sourceRazao = eff.razao_social || r.razao_social || r.name || "";
+      $("editName").value = savedName !== undefined ? (savedName || "") : (eff.razao_social ? (eff.name || "") : "");
+      $("editRazaoSocial").value = sourceRazao;
+      $("editAddress").value = eff.address || "";
+      $("editRa").value = eff.ra_canonica || "";
+      $("editSubarea").value = eff.subarea || "";
+      $("editPhone").value = eff.phone || "";
+      manualMaps = eff.google_maps_url_kind === "manual";
+      $("editMapsUrl").value = eff.google_maps_url || generatedMapsUrl();
+      refreshMapsPreview();
+      $("editCep").value = eff.cep_digits || "";
+      $("editLat").value = eff.latitude ?? "";
+      $("editLng").value = eff.longitude ?? "";
+      $("editCoordPrecision").value = eff.coord_precision || "";
+      $("editCoordSource").value = eff.coord_source || "";
+      $("editCoordVerified").checked = Boolean(eff.coord_verified);
+
+      $("corrections").value = JSON.stringify(corr, null, 2);
+      $("reviewer").value = dec?.reviewer || $("globalReviewer").value || state.default_reviewer || "Jhiovana";
+      $("rationale").value = dec?.rationale || "";
+
+      const isMissing = r.change_type === "missing_from_source";
+      $("missingGroup").style.display = isMissing ? "block" : "none";
+      $("missing").value = dec?.missing_action || "";
+    }
+
+    function choose(r) {
+      selected = r;
+      const dec = state.decisions[r.establishment_id] || null;
+      const st = recordStatus(r);
+      const ch = r.change_type || "added";
+
+      const chBadge = $("changeBadge");
+      chBadge.className = `badge badge-${ch}`;
+      chBadge.textContent = ch.toUpperCase();
+
+      const decBadge = $("currentDecisionBadge");
+      decBadge.className = `badge badge-${st}`;
+      decBadge.textContent = st.toUpperCase();
+
+      const url = r.source?.source_url || "#";
+      if (r.source?.source_url) $("sourceLink").href = url;
+      else $("sourceLink").removeAttribute("href");
+      $("sourceLink").textContent = r.source?.source_url || `Arquivo fornecido pela usuária: ${r.source?.source_filename || "-"}`;
+      $("publicationLink").hidden = !r.source?.source_page_url;
+      if (r.source?.source_page_url) $("publicationLink").href = r.source.source_page_url;
+      $("sheetRef").textContent = `${r.sheet_name || "-"} · Linha ${r.source_row ?? "-"}`;
+      $("mapsLink").href = r.google_maps_url || "#";
+      $("sourceDate").textContent = `Atualizado: ${r.source?.source_declared_updated_at || "-"}`;
+
+      $("metaId").textContent = r.establishment_id;
+      $("metaXlsxSha").textContent = r.source?.source_file_sha256 || "-";
+      $("metaContentSha").textContent = r.content_sha256 || "-";
+      $("metaInputSha").textContent = r.input_content_sha256 || "-";
+      $("metaCollected").textContent = r.source?.source_collected_at_utc || "-";
+
+      renderCellsTable(r);
+      renderComparisonTable(r, dec);
+      $("previous").textContent = JSON.stringify(r.previous || null, null, 2);
+
+      const alerts = [];
+      for (const flag of (r.inconsistencies || [])) {
+        alerts.push(`<strong>${esc(flag)}:</strong> ${esc(ISSUE_LABELS[flag] || "Verificar manualmente.")}`);
+      }
+      if ((r.possible_previous_ids || []).length > 0) {
+        alerts.push(`<strong>possible_continuity:</strong> Mesmo CNPJ encontrado em outro endereço no lote anterior (${esc(r.possible_previous_ids.join(", "))}).`);
+      }
+      if (r.change_type === "missing_from_source") {
+        alerts.push("<strong>missing_from_source:</strong> Registro ausente na nova planilha. Decisão humana obrigatória (manter com ressalva ou excluir/suspender).");
+      }
+      if (alerts.length > 0) {
+        $("issueBanner").style.display = "block";
+        $("issueBanner").innerHTML = alerts.join("<br/>");
+      } else {
+        $("issueBanner").style.display = "none";
+      }
+
+      populateForm(r, dec);
+      buildChunkPreview(r, collectFormCorrections(r), dec?.status || st);
+      const suggestion = state.suggestions?.[r.establishment_id];
+      $("suggestedAction").textContent = suggestion ? ACTION_LABELS[suggestion.action] : "Sem sugestão";
+      $("suggestedReason").textContent = suggestion?.rationale || "";
+      $("suggestedCorrections").textContent = JSON.stringify(suggestion?.corrections || {}, null, 2);
+      $("meta").textContent = JSON.stringify(r, null, 2);
+      drawList();
+    }
+
+    async function submitDecision(statusChoice) {
+      try {
+        if (!selected) throw Error("Selecione um registro na lista.");
+        const rev = $("reviewer").value.trim() || $("globalReviewer").value.trim();
+        const rat = $("rationale").value.trim();
+        if (!rev || !rat) throw Error("Revisor e justificativa são obrigatórios.");
+        localStorage.setItem("remedia_pfpb_reviewer", rev);
+        if (!$("globalReviewer").value.trim()) $("globalReviewer").value = rev;
+
+        let corrections = {};
+        if (!manualJsonOverride) {
+          corrections = collectFormCorrections(selected);
+          $("corrections").value = JSON.stringify(corrections, null, 2);
+        } else {
+          const jsonRaw = $("corrections").value.trim();
+          if (jsonRaw) corrections = JSON.parse(jsonRaw);
+        }
+
+        if (statusChoice === "approved" && Object.keys(corrections).length > 0) {
+          throw Error("Existem alterações nos campos. Use 'Corrigir cadastro' ou restaure os campos.");
+        }
+        if (statusChoice === "corrected" && Object.keys(corrections).length === 0) {
+          throw Error("Nenhuma alteração detectada para 'Corrigir cadastro'. Use 'Aprovar' ou edite algum campo.");
+        }
+        if ((statusChoice === "suspended" || statusChoice === "rejected") && Object.keys(corrections).length > 0) {
+          corrections = {};
+        }
+
+        const missingAction = selected.change_type === "missing_from_source" ? $("missing").value : "";
+        if (selected.change_type === "missing_from_source" && !missingAction) {
+          throw Error("Selecione a ação para registro ausente na fonte.");
+        }
+
+        const decision = {
+          status: statusChoice,
+          reviewer: rev,
+          rationale: rat,
+          corrections,
+          content_sha256: selected.content_sha256,
+          reviewed_at_utc: new Date().toISOString(),
+          ...(missingAction ? { missing_action: missingAction } : {})
+        };
+
+        if (location.protocol !== "file:") {
+          const response = await fetch("/api/decisions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: selected.establishment_id, decision })
+          });
+          if (!response.ok) throw Error(await response.text());
+        }
+
+        state.decisions[selected.establishment_id] = decision;
+        updateKPIs();
+        choose(selected);
+        setToast(
+          location.protocol === "file:"
+            ? "Decisão registrada no navegador. Use 'Exportar JSON' para salvar em arquivo."
+            : `Decisão '${statusChoice}' validada e salva em disco.`,
+          location.protocol === "file:" ? "warn" : "ok"
+        );
+      } catch (err) {
+        setToast(err.message || String(err), "error");
+      }
+    }
+
+    function nextPending() {
+      const startIdx = selected ? state.rows.findIndex(r => r.establishment_id === selected.establishment_id) : -1;
+      for (let i = 1; i <= state.rows.length; i++) {
+        const cand = state.rows[(startIdx + i) % state.rows.length];
+        if (recordStatus(cand) === "pending") {
+          choose(cand);
+          setToast("Próximo registro pendente selecionado.", "ok");
+          return;
+        }
+      }
+      setToast("Nenhum registro pendente restante!", "ok");
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    for (const id of ["q", "ra", "status", "change", "issue"]) {
+      $(id).addEventListener("input", drawList);
+      $(id).addEventListener("change", drawList);
+    }
+
+    for (const id of ["editName", "editAddress", "editRa", "editSubarea", "editPhone", "editCep", "editLat", "editLng", "editCoordPrecision", "editCoordSource", "editCoordVerified"]) {
+      $(id).addEventListener("input", syncFormToJson);
+      $(id).addEventListener("change", syncFormToJson);
+    }
+    $("editMapsUrl").addEventListener("input", () => { manualMaps = true; syncFormToJson(); });
+    $("regenerateMaps").onclick = () => { manualMaps = false; syncFormToJson(); };
+    $("corrections").addEventListener("input", () => { manualJsonOverride = true; });
+
+    $("globalReviewer").addEventListener("input", () => {
+      localStorage.setItem("remedia_pfpb_reviewer", $("globalReviewer").value);
+      if (selected && !$("reviewer").value.trim()) {
+        $("reviewer").value = $("globalReviewer").value;
+      }
+    });
+
+    $("btnApprove").onclick = () => submitDecision("approved");
+    $("btnCorrect").onclick = () => submitDecision("corrected");
+    $("btnSuspend").onclick = () => submitDecision("suspended");
+    $("btnReject").onclick = () => submitDecision("rejected");
+    $("btnResetFields").onclick = () => {
+      if (!selected) return;
+      populateForm(selected, {corrections: {}, reviewer: $("reviewer").value, rationale: "", status: ""});
+      syncFormToJson();
+      setToast("Campos restaurados aos valores originais do candidato.", "ok");
+    };
+    $("btnNextPending").onclick = nextPending;
+
+    $("export").onclick = () => {
+      downloadFile("decisoes-revisao.json", JSON.stringify(state.decisions, null, 2), "application/json;charset=utf-8");
+      setToast("Arquivo decisoes-revisao.json exportado.", "ok");
+    };
+
+    $("exportCsv").onclick = () => {
+      const headers = ["establishment_id", "cnpj_digits", "name", "address", "bairro_original", "ra_canonica", "subarea", "status", "change_type", "inconsistencies", "reviewer", "reviewed_at_utc", "rationale", "content_sha256"];
+      const csvRows = [headers.join(",")];
+      for (const r of state.rows) {
+        const d = state.decisions[r.establishment_id] || {};
+        const eff = effectiveRecord(r, d.corrections || {});
+        const vals = [
+          r.establishment_id,
+          r.cnpj_digits,
+          `"${String(eff.name || "").replace(/"/g, '""')}"`,
+          `"${String(eff.address || "").replace(/"/g, '""')}"`,
+          `"${String(r.bairro_original || "").replace(/"/g, '""')}"`,
+          `"${String(eff.ra_canonica || "").replace(/"/g, '""')}"`,
+          `"${String(eff.subarea || "").replace(/"/g, '""')}"`,
+          recordStatus(r),
+          r.change_type || "added",
+          `"${(r.inconsistencies || []).join(";")}"`,
+          `"${String(d.reviewer || "").replace(/"/g, '""')}"`,
+          d.reviewed_at_utc || "",
+          `"${String(d.rationale || "").replace(/"/g, '""')}"`,
+          r.content_sha256
+        ];
+        csvRows.push(vals.join(","));
+      }
+      downloadFile("fila-revisao-pfpb.csv", csvRows.join("\n"), "text/csv;charset=utf-8");
+      setToast("Arquivo fila-revisao-pfpb.csv exportado.", "ok");
+    };
+
+    $("import").onchange = async () => {
+      try {
+        const file = $("import").files[0];
+        if (!file) return;
+        const obj = JSON.parse(await file.text());
+        for (const [id, d] of Object.entries(obj)) {
+          const r = state.rows.find(row => row.establishment_id === id);
+          if (!r || d.content_sha256 !== r.content_sha256 || !d.reviewer || !d.rationale) {
+            throw Error(`Decisão incompatível ou incompleta para ${id}`);
+          }
+        }
+        state.decisions = obj;
+        updateKPIs();
+        if (selected) choose(selected);
+        else drawList();
+        setToast("Decisões importadas no navegador. Use CLI import-decisions para validar e gravar no disco.", "warn");
+      } catch (err) {
+        setToast(err.message || String(err), "error");
+      } finally {
+        $("import").value = "";
+      }
+    };
+
+    initFilters();
+    updateKPIs();
+    drawList();
+    if (state.rows.length) choose(state.rows[0]);
+    setToast(
+      location.protocol === "file:"
+        ? "Modo offline (file://): use Exportar JSON e import-decisions para persistir."
+        : "Conectado ao servidor local: decisões são salvas em disco.",
+      "ok"
+    );
+  </script>
+  <script>__SCRIPT__</script>
+</body>
+</html>
