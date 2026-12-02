@@ -1,6 +1,23 @@
 # SPEC-10 — Endereço/CEP para UBS de referência no DF
 
-**Estado:** descoberta e especificação; integração adiada até os gates documental, de recuperação e de estoque. Nenhum endpoint GeoServer foi validado neste repositório.
+**Estado (atualizado em 2026-12-01):** descoberta técnica concluída e base/resolvedor implementados no `engenharia-dados` (`src/rag/locations/`, release `unidades-sus-df-v1-aprovado-2026-12-01` e [SPEC-16](SPEC-16-unidades-sus-df-cep-handoff.md)), com integração ao GeoServer oficial da SES-DF (`proxy_geoserver/wfs`) e fallback `BrasilAPI v2 -> ViaCEP`.
+
+## Descoberta verificada (2026-12-01)
+
+1. **Portal oficial [Busca Saúde UBS](https://info.saude.df.gov.br/busca-saude-ubs/) e GeoServer SES-DF (`DGIE/SETIS`):**
+   - A página incorpora `<iframe src="https://infomapas.saude.df.gov.br/mapa_busca_ubs/">` (aplicação Streamlit). Embora `/geoserver/...` retorne `503`, o GeoServer oficial da SES-DF está exposto via proxy público em:
+     - **WFS:** `https://infomapas.saude.df.gov.br/proxy_geoserver/wfs` (`GetCapabilities` 1.1.0 validado, `200 application/xml`)
+     - **WMS:** `https://infomapas.saude.df.gov.br/proxy_geoserver/wms` (`GetCapabilities` 1.1.1 validado, `200 application/vnd.ogc.wms_xml`)
+   - **Camadas validadas contra o site oficial:**
+     - `mapas_df:CEPS_2024` (**35.386** registros, CRS `EPSG:3857` / `EPSG:4326` / `EPSG:4674` / `EPSG:31983`): filtro `CQL_FILTER=CEP=<8_digitos>` devolve `LOG`, `Região_Ad`, `Região_de` e coordenadas granulares (`X_FINAL`, `Y_FINAL`).
+     - `dgie:ubs_sesdf_area` (**183** polígonos `MultiPolygon`): filtro espacial `CQL_FILTER=INTERSECTS(geom, POINT(<X_FINAL> <Y_FINAL>))` devolve a **UBS de referência territorial oficial** (`cnes`, `ubs`, `endereco`, `cep`, `telefone`, `horario_de`, `regiao_adm`, `sala_de_va`, `coleta_mat`).
+     - `dgie:ubs_sesdf` (**183** pontos): nota crítica observada — a coluna `farmacia` vem preenchida como `"NÃO"` em todas as 183 feições; não deve ser usada para inferir ausência de dispensação de medicamentos.
+   - **Validação cruzada com o site:** `70040010` → `UBS 1 ASA NORTE` (`0010707`); `72215010` → `UBS 3 CEILANDIA` (`0010995`), idênticos ao painel oficial.
+2. **Provedores de fallback (`BrasilAPI v2` e `ViaCEP`):**
+   - Usados automaticamente se o CEP não constar em `mapas_df:CEPS_2024` (ex.: CEPs novos ou fora do DF) ou em indisponibilidade do GeoServer.
+   - A `BrasilAPI v2` (`open-cep`) retorna o **mesmo centroide genérico de Brasília** (`-15.77972, -47.92972`) para RAs distintas; o resolvedor **descarta** esse centroide genérico e extrai `(ra_canonica, subarea)` pelo campo `bairro` usando [pfpb_ra_aliases.json](../../data/vocab/pfpb_ra_aliases.json) e [df_ra_territorio.json](../../data/vocab/df_ra_territorio.json) (+ fallback por prefixo de CEP DF).
+3. **Cadastro oficial de unidades (`InfoSaúde-DF` + `CNES/DATASUS`):**
+   - A base curada `unidades-sus-df-v1-aprovado-2026-12-01` consolida **228** unidades únicas (deduplicando os 3 pares CEAF), normaliza `ra_canonica` em **228/228 (100%)** através de 30 RAs e enriquece via `/cnes/estabelecimentos` **180 CEPs**, **127 telefones** e **9** coordenadas que faltavam em UBS (totalizando **180/184 UBS** geolocalizadas; os 4 códigos CNES `0010944`, `7360584`, `7360606` e `7686455` retornaram `404` no CNES e permanecem `coord_verified=false`).
 
 ## Fato confirmado e objetivo
 
