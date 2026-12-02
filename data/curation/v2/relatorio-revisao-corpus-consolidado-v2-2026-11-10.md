@@ -3,7 +3,7 @@
 - **Data da revisão**: `2026-11-10`
 - **Release auditado (preservado sem edições)**: `data/releases/corpus-consolidado-v2-revisao-2026-11-10/`
 - **Novo release regenerado após curadoria na origem**: `data/releases/corpus-consolidado-v3-revisao-2026-11-10/`
-- **Relatório estruturado completo (JSON)**: `data/curation/relatorio-revisao-corpus-consolidado-v2-2026-11-10.json`
+- **Relatório estruturado completo (JSON)**: `data/curation/v2/relatorio-revisao-corpus-consolidado-v2-2026-11-10.json`
 - **Fontes oficiais conferidas**:
   - `F01` — RENAME 2024 2ª edição (`data/raw/F01-rename/rename-2024-2ed.pdf`, SHA-256 `49ce46d22cccf3eb7fe2dc3bffc1be4efcdb0ec3dde0bbabbd7ba4fbef6cb0c7`, 243 páginas)
   - `F03` — REME-DF 2026-10-29 (`data/raw/F03-reme-df/reme-df-2026-10-29.pdf`, SHA-256 `1fc52c6ebdc8aa05bd7ea2a840ab6fc64becc8426e9edef4fd07bf72cc5e7588`, 58 páginas)
@@ -93,7 +93,7 @@ Em cumprimento estrito à diretriz de **não apresentar amostragem como revisão
 - **Tamanho final da amostra estratificada**: **371 ocorrências** (`F01`: **259** de 853 = `30,36%`; `F03`: **112** de 793 = `14,12%`).
 - **Resultado na amostra estratificada de ocorrências simples**: **0 divergências** (`371/371` bateram 100% com o texto literal das células dos PDFs `F01` e `F03`).
 - **Cobertura combinada de inspeção direta contra o PDF**: **840 ocorrências (`469 + 371`, equivalente a `39,72%` do corpus total)**, complementada por verificação automatizada de célula/página em **100% (`2.115/2.115`)** dos registros.
-  - A lista integral dos **371 IDs sorteados** encontra-se em `data/curation/relatorio-revisao-corpus-consolidado-v2-2026-11-10.json` no campo `coverage.stratified_sample_ids`.
+  - A lista integral dos **371 IDs sorteados** encontra-se em `data/curation/v2/relatorio-revisao-corpus-consolidado-v2-2026-11-10.json` no campo `coverage.stratified_sample_ids`.
 
 ### 3.3 Revisão Integral das 41 Ocorrências da `F04` (Farmácia Popular, Página 1)
 

@@ -133,7 +133,10 @@ def ask(
     from rag.cli import _show
 
     query = normalize(question)
-    if "cep" in query or re.search(r"\b\d{5}-?\d{3}\b", query):
+    from rag.pfpb.chat import location_intent
+    from rag.pfpb.chat import reply as pfpb_reply
+
+    if not location_intent(question) and ("cep" in query or re.search(r"\b\d{5}-?\d{3}\b", query)):
         reply = (
             "A identificação da UBS de referência por CEP ainda não está integrada. "
             "Por enquanto, informe somente a região onde quer procurar o medicamento."
@@ -154,6 +157,10 @@ def ask(
         )
         print(reply)
         return reply
+    pfpb_answer = pfpb_reply(question, cache)
+    if pfpb_answer is not None:
+        print(pfpb_answer)
+        return pfpb_answer
     if "farmacia popular" in query and any(x in query for x in ("estoque", "saldo", "ubs")):
         # Two independently sourced answers; the model never receives live stock as list evidence.
         stock_question = re.sub(r"farmacia popular", "", query)

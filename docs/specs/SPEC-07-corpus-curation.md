@@ -109,6 +109,6 @@ precisam de revisão de aplicabilidade, versão, instituição e vigência próp
 **Estado atual:** todo o corpus ampliado permanece experimental. O fluxo de
 exportação, revisão e publicação está implementado em `scripts/curate_corpus.py`;
 consulte [SPEC-08-publication.md](SPEC-08-publication.md). A exportação inicial contém 2728 decisões pendentes
-em `data/curation/revisao-corpus-v1.json`. Nenhuma aprovação humana foi criada.
+em `data/curation/v1/revisao-corpus-v1.json`. Nenhuma aprovação humana foi criada.
 Após revisão real e publicação, usar `app.py chat --curated DIRETORIO_DO_RELEASE`.
 As contagens e os testes técnicos não substituem essa etapa.

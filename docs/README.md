@@ -58,3 +58,11 @@
 - Especificações e catálogos mantêm sua forma própria. Não se converte intenção em resultado nem observação em requisito.
 - Usar Markdown consistente: níveis de título sem saltos, tabelas com cabeçalho, listas paralelas, comandos em blocos cercados e links relativos entre documentos.
 - Declarar dependências, decisões em aberto, limitações e estado de revisão onde forem relevantes. Não preencher lacunas com decisões presumidas.
+
+## PFPB — cadastro e recuperação
+
+- [SPEC-13: ingestão, atualização e curadoria](specs/SPEC-13-pfpb-ingestao-atualizacao-curadoria-releases.md)
+- [SPEC-14: recuperação e avaliação](specs/SPEC-14-pfpb-recuperacao-hibrida-avaliacao.md)
+- [SPEC-15: integração na página de Farmácias do aplicativo](specs/SPEC-15-pfpb-integracao-pagina-farmacias.md)
+- [Avaliação comparativa RAG PFPB (`dev` e `test` formais congelados)](reports/pfpb/avaliacao-comparativa-rag-pfpb.md)
+- [Guia operacional PFPB](guias/guia-pfpb.md) — release Gold `pfpb-v1-aprovado-2026-12-01` publicado; portação para development separada.

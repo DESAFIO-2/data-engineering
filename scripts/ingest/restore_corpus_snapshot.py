@@ -22,7 +22,7 @@ def jsonl_bytes(records: list[dict[str, Any]]) -> bytes:
 
 
 def main() -> None:
-    source = ROOT / "data/curation/revisao-corpus-v1.json"
+    source = ROOT / "data/curation/v1/revisao-corpus-v1.json"
     supplement_path = ROOT / "data/raw/complementares/chunks.jsonl"
     target = ROOT / "data/corpus/experimental-v1-restored-3b320bf2"
     if target.exists():
@@ -63,7 +63,7 @@ def main() -> None:
         "status": "experimental",
         "review_status": "pending",
         "human_verified": False,
-        "restored_from": "data/curation/revisao-corpus-v1.json",
+        "restored_from": "data/curation/v1/revisao-corpus-v1.json",
         "corpus_fingerprint": archived["corpus_fingerprint"],
         "occurrences": len(occurrences),
         "primary_chunks": len(primary),
@@ -101,7 +101,7 @@ def main() -> None:
         "files": files,
         "restoration": {
             "corpus_fingerprint": archived["corpus_fingerprint"],
-            "source_path": "data/curation/revisao-corpus-v1.json",
+            "source_path": "data/curation/v1/revisao-corpus-v1.json",
             "source_sha256": sha256(source.read_bytes()).hexdigest(),
             "method": (
                 "chunk/occurrence and provenance equality against archived export; "

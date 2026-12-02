@@ -1000,7 +1000,7 @@ def main() -> None:
     f04_dir = ROOT / "data/corpus/f04"
     root_corpus_dir = ROOT / "data/corpus"
     md_path = ROOT / ".docs/ocorrencias-para-edicao.md"
-    archived_v1_path = ROOT / "data/curation/revisao-corpus-v1.json"
+    archived_v1_path = ROOT / "data/curation/v1/revisao-corpus-v1.json"
 
     # Load baseline occurrences from archived v1 snapshot so runs are idempotent
     archived_v1 = json.loads(archived_v1_path.read_text(encoding="utf-8"))
@@ -1409,7 +1409,7 @@ def main() -> None:
         "limitations": [],
         "occurrences": len(consolidated_occurrences),
         "primary_chunks": len(exp_chunks),
-        "restored_from": "data/curation/revisao-corpus-v1.json",
+        "restored_from": "data/curation/v1/revisao-corpus-v1.json",
         "review_log_entries": len(review_log),
         "review_status": "approved",
         "schema_version": "consolidated-v2",
