@@ -173,3 +173,52 @@ def test_lookup_stock_persists_medallion_and_survives_storage_error(
     monkeypatch.setattr(live, "persist_live_stock_history", failing_persist)
     resilient_reply = live.lookup_stock(_fake_medicine(), _fake_release(), "Planaltina")
     assert "1001" in resilient_reply
+
+
+def test_persist_live_stock_history_uses_local_estoque_and_epoch_ms(tmp_path) -> None:
+    from storage.live_history import persist_live_stock_history
+    from storage.repository import FileStorageRepository
+
+    result = {
+        "sources": {"ubs": "https://info.saude.df.gov.br/painel-ubs/"},
+        "ubs_products": [{"i_cod_produto": "90226", "i_desc_produto": "METFORMINA 850 MG"}],
+        "ubs_panel_extracted_at": "2026-12-01T16:16:10.947000+00:00",
+        "ubs_stock": [
+            {
+                "i_cod_produto": "90226",
+                "i_desc_local_estoque": "FARMACIA - UBS 1 SAMAMBAIA",
+                "i_desc_radf": "Samambaia",
+                "i_qtd_rede": 15,
+                "data_extracao": 1796141770947,
+            },
+            {
+                "i_cod_produto": "90226",
+                "i_desc_local_estoque": "FARMACIA - UBS 2 SAMAMBAIA",
+                "i_desc_radf": "Samambaia",
+                "i_qtd_rede": 0,
+                "data_extracao": None,
+            },
+        ],
+        "ceaf_stock": [],
+    }
+    _, saved = persist_live_stock_history(
+        tmp_path,
+        "med-test-epoch",
+        result,
+        "2026-12-01T18:00:00+00:00",
+    )
+    assert saved == 2
+    repo = FileStorageRepository(tmp_path)
+    ubs1 = repo.get_latest_stock("med-test-epoch", "UBS:FARMACIA - UBS 1 SAMAMBAIA")
+    ubs2 = repo.get_latest_stock("med-test-epoch", "UBS:FARMACIA - UBS 2 SAMAMBAIA")
+    assert repo.get_latest_stock("med-test-epoch", "UBS:Samambaia") is None
+    assert ubs1 is not None
+    assert ubs1.quantidade == 15
+    assert str(ubs1.data_referencia).startswith("2026-12-01 16:16:10.947") or str(
+        ubs1.data_referencia
+    ).startswith("2026-12-01T16:16:10.947")
+    assert ubs2 is not None
+    assert ubs2.quantidade == 0
+    assert str(ubs2.data_referencia).startswith("2026-12-01 16:16:10.947") or str(
+        ubs2.data_referencia
+    ).startswith("2026-12-01T16:16:10.947")

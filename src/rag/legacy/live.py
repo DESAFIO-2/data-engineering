@@ -104,6 +104,8 @@ def stock_reply_for_product(
     snapshot: dict[str, Any],
     product: tuple[str, str],
     requested_region: str | None = None,
+    *,
+    panel_extracted_at: Any = None,
 ) -> str:
     """Render dated stock only for an explicitly validated product and region."""
     code, description = product
@@ -135,14 +137,34 @@ def stock_reply_for_product(
     dates = [stamp for row in dated if (stamp := _timestamp(row["data_extracao"]))]
     latest = max(dates) if dates else None
     if latest is None:
-        return "O painel não informa data de extração para esse produto; não posso afirmar estoque."
+        panel_meta = snapshot.get("ubs_panel_metadata")
+        panel_source = (
+            panel_extracted_at
+            or snapshot.get("ubs_panel_extracted_at")
+            or (
+                panel_meta.get("data_extracao_utc") or panel_meta.get("data_extracao_ms")
+                if isinstance(panel_meta, dict)
+                else None
+            )
+        )
+        panel_latest = _timestamp(panel_source) if panel_source is not None else None
+        all_zero = bool(rows) and all(
+            isinstance(row.get("i_qtd_rede"), int | float) and row["i_qtd_rede"] == 0
+            for row in rows
+        )
+        if panel_latest is None or not all_zero:
+            return (
+                "O painel não informa data de extração para esse produto; "
+                "não posso afirmar estoque."
+            )
+        latest = panel_latest
     positive = [
         row
         for row in dated
         if _timestamp(row["data_extracao"]) == latest
         and isinstance(row.get("i_qtd_rede"), int | float)
         and row["i_qtd_rede"] > 0
-        and "FARMÁCIA" in str(row.get("i_desc_local_estoque", "")).upper()
+        and "farmacia" in normalize(str(row.get("i_desc_local_estoque", "")))
     ]
     units = {_cnes(item.get("cnes")): item for item in snapshot["locations"]}
     positive.sort(

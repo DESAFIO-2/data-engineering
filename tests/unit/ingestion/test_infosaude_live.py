@@ -223,3 +223,262 @@ def test_infosaude_live_client_configures_retry_backoff_session() -> None:
     assert retry.backoff_factor == 0.5
     assert set(retry.status_forcelist) >= {429, 500, 502, 503, 504}
     assert "POST" in (retry.allowed_methods or set())
+
+
+def test_query_body_positive_only_and_restart_tokens() -> None:
+    import pytest as _pytest
+
+    from ingestion.infosaude_live import CEAF, UBS, query_body
+
+    body = query_body(UBS, 20000, positive_only=True, restart_tokens=[["tok-1"]])
+    command = body["queries"][0]["Query"]["Commands"][0]["SemanticQueryDataShapeCommand"]
+    where = command["Query"]["Where"]
+    assert any(
+        cond.get("Condition", {}).get("Comparison", {}).get("ComparisonKind") == 1
+        and cond["Condition"]["Comparison"]["Right"]["Literal"]["Value"] == "0L"
+        for cond in where
+    )
+    window = command["Binding"]["DataReduction"]["Primary"]["Window"]
+    assert window["Count"] == 20000
+    assert window["RestartTokens"] == [["tok-1"]]
+    with _pytest.raises(ValueError, match="positive_only"):
+        query_body(CEAF, 100, positive_only=True)
+
+
+def test_fetch_all_paginates_with_restart_tokens() -> None:
+    from types import SimpleNamespace
+
+    import pytest as _pytest
+
+    from ingestion.infosaude_live import InfoSaudeLiveClient, Panel
+
+    panel = Panel("k", 1, "d", "e", ("i_cod_produto", "i_qtd_rede"), "u")
+    seen_tokens: list[Any] = []
+    pages = [
+        {
+            "results": [
+                {
+                    "result": {
+                        "data": {
+                            "dsr": {
+                                "DS": [
+                                    {
+                                        "IC": False,
+                                        "RT": [["tok-2"]],
+                                        "PH": [
+                                            {
+                                                "DM0": [
+                                                    {
+                                                        "S": [
+                                                            {"N": "G0", "T": 1},
+                                                            {"N": "M0", "T": 3},
+                                                        ],
+                                                        "C": ["90226", 10],
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "results": [
+                {
+                    "result": {
+                        "data": {
+                            "dsr": {
+                                "DS": [
+                                    {
+                                        "IC": True,
+                                        "PH": [
+                                            {
+                                                "DM0": [
+                                                    {
+                                                        "S": [
+                                                            {"N": "G0", "T": 1},
+                                                            {"N": "M0", "T": 3},
+                                                        ],
+                                                        "C": ["90224", 0],
+                                                    }
+                                                ]
+                                            }
+                                        ],
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+    ]
+
+    class FakeSession:
+        def post(self, url: str, json: dict[str, Any], **kwargs: Any) -> Any:
+            cmd = json["queries"][0]["Query"]["Commands"][0]["SemanticQueryDataShapeCommand"]
+            window = cmd["Binding"]["DataReduction"]["Primary"]["Window"]
+            seen_tokens.append(window.get("RestartTokens"))
+            payload = pages[len(seen_tokens) - 1]
+            return SimpleNamespace(raise_for_status=lambda: None, json=lambda: payload)
+
+    rows = InfoSaudeLiveClient(session=FakeSession()).fetch_all(panel, page_size=1)  # type: ignore[arg-type]
+    assert seen_tokens == [None, [["tok-2"]]]
+    assert rows == [
+        {"i_cod_produto": "90226", "i_qtd_rede": 10},
+        {"i_cod_produto": "90224", "i_qtd_rede": 0},
+    ]
+
+    repeated = [pages[0], pages[0]]
+
+    class LoopSession:
+        def __init__(self) -> None:
+            self.idx = 0
+
+        def post(self, url: str, json: dict[str, Any], **kwargs: Any) -> Any:
+            payload = repeated[min(self.idx, 1)]
+            self.idx += 1
+            return SimpleNamespace(raise_for_status=lambda: None, json=lambda: payload)
+
+    with _pytest.raises(ValueError, match="RestartTokens inválido"):
+        InfoSaudeLiveClient(session=LoopSession()).fetch_all(panel, page_size=1)  # type: ignore[arg-type]
+
+
+def test_fetch_ubs_panel_metadata() -> None:
+    from types import SimpleNamespace
+
+    from ingestion.infosaude_live import InfoSaudeLiveClient
+
+    payload = {
+        "results": [
+            {
+                "result": {
+                    "data": {
+                        "dsr": {
+                            "DS": [
+                                {
+                                    "PH": [
+                                        {
+                                            "DM0": [
+                                                {
+                                                    "S": [
+                                                        {"N": "MinData", "T": 7},
+                                                        {"N": "MaxData", "T": 7},
+                                                        {"N": "TotRede", "T": 3},
+                                                    ],
+                                                    "C": [1796141770947, 1796141770947, 50668508],
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        ]
+    }
+
+    class MetaSession:
+        def post(self, url: str, json: dict[str, Any], **kwargs: Any) -> Any:
+            return SimpleNamespace(raise_for_status=lambda: None, json=lambda: payload)
+
+    meta = InfoSaudeLiveClient(session=MetaSession()).fetch_ubs_panel_metadata()  # type: ignore[arg-type]
+    assert meta["data_extracao_ms"] == 1796141770947
+    assert meta["tot_rede"] == 50668508
+    assert str(meta["data_extracao_utc"]).startswith("2026-12-01T16:16:10")
+
+
+def test_sync_snapshot_include_all_positive_ubs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json
+
+    import ingestion.infosaude_live as live_mod
+
+    class FakeClient:
+        def fetch(self, panel: Any, **kwargs: Any) -> list[dict[str, Any]]:
+            if panel.entity == live_mod.CEAF.entity:
+                return [{"cod_produto2": "1", "desc_produto": "ITEM CEAF"}]
+            return [{"cnes": "1", "nome_fanta": "UBS 1"}]
+
+        def fetch_ubs_positive_stock(self) -> list[dict[str, Any]]:
+            return [{"i_cod_produto": "90226", "i_qtd_rede": 10}]
+
+        def fetch_ubs_panel_metadata(self) -> dict[str, Any]:
+            return {"data_extracao_utc": "2026-12-01T16:16:10.947000+00:00"}
+
+        def fetch_ceaf_panel_metadata(self) -> dict[str, Any]:
+            return {"last_refresh_utc": "2026-12-01T19:37:26.703000+00:00"}
+
+    monkeypatch.setattr(live_mod, "InfoSaudeLiveClient", FakeClient)
+    out = tmp_path / "snapshot.json"
+    snap = live_mod.sync_snapshot(out, (), include_all_positive_ubs=True)
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    assert snap["ubs_stock"] == [{"i_cod_produto": "90226", "i_qtd_rede": 10}]
+    assert saved["ubs_panel_metadata"]["data_extracao_utc"].startswith("2026-12-01T16:16:10")
+    assert saved["ceaf_panel_metadata"]["last_refresh_utc"].startswith("2026-12-01T19:37:26")
+
+
+def test_stock_reply_matches_farmacia_without_accent_and_uses_panel_date() -> None:
+    from rag.legacy.live import stock_reply_for_product
+
+    snapshot = {
+        "sources": {"ubs": "https://info.saude.df.gov.br/painel-ubs/"},
+        "locations": [],
+        "ubs_stock": [
+            {
+                "i_cod_produto": "90226",
+                "i_desc_produto": "METFORMINA 850 MG",
+                "i_desc_local_estoque": "FARMACIA - UBS 1 SAMAMBAIA",
+                "i_desc_radf": "Samambaia",
+                "cnes": "2645513",
+                "i_qtd_rede": 12,
+                "data_extracao": 1796141770947,
+            },
+            {
+                "i_cod_produto": "90226",
+                "i_desc_produto": "METFORMINA 850 MG",
+                "i_desc_local_estoque": "ALMOXARIFADO - UBS 1 SAMAMBAIA",
+                "i_desc_radf": "Samambaia",
+                "cnes": "2645513",
+                "i_qtd_rede": 99,
+                "data_extracao": 1796141770947,
+            },
+            {
+                "i_cod_produto": "90224",
+                "i_desc_produto": "METFORMINA 500 MG",
+                "i_desc_local_estoque": "FARMACIA - UBS 1 PLANALTINA",
+                "i_desc_radf": "Planaltina",
+                "cnes": "1001",
+                "i_qtd_rede": 0,
+                "data_extracao": None,
+            },
+        ],
+    }
+    pos = stock_reply_for_product(
+        "Samambaia", snapshot, ("90226", "METFORMINA 850 MG"), "Samambaia"
+    )
+    assert "FARMACIA - UBS 1 SAMAMBAIA" in pos
+    assert "ALMOXARIFADO" not in pos
+    assert "em 1 farmácias" in pos
+
+    dated_zero = stock_reply_for_product(
+        "Planaltina",
+        snapshot,
+        ("90224", "METFORMINA 500 MG"),
+        "Planaltina",
+        panel_extracted_at="2026-12-01T16:16:10.947000+00:00",
+    )
+    assert "Não há saldo positivo datado no painel UBS em Planaltina" in dated_zero
+    assert "01/12/2026 13:16 BRT" in dated_zero
+
+    undated_zero = stock_reply_for_product(
+        "Planaltina", snapshot, ("90224", "METFORMINA 500 MG"), "Planaltina"
+    )
+    assert "não informa data de extração" in undated_zero
