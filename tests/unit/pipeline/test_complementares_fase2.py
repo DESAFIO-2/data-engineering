@@ -92,16 +92,19 @@ def test_frente1_release_chromadb_hybrid_and_parent_promotion(tmp_path: Path) ->
 
 
 def test_frente2_f13_discovery_allowlist_and_pdf_markdown_fallback(tmp_path: Path) -> None:
-    html_sample = """
-    <html><body>
-      <h2>Protocolos de Acesso Vigentes SES-DF</h2>
-      <table>
-        <tr><td><a href="/documents/101/PET_CT_2026.pdf">Protocolo PET/CT Vigente 10/03/2026</a></td></tr>
-        <tr><td><a href="https://www.cbm.df.gov.br/pomed_regras.pdf">Regra POMED CBMDF</a></td></tr>
-        <tr><td><a href="https://evil.example.com/malicioso.pdf">Link Externo Não Oficial</a></td></tr>
-      </table>
-    </body></html>
-    """
+    html_sample = (
+        "\n    <html><body>\n"
+        "      <h2>Protocolos de Acesso Vigentes SES-DF</h2>\n"
+        "      <table>\n"
+        '        <tr><td><a href="/documents/101/PET_CT_2026.pdf">'
+        "Protocolo PET/CT Vigente 10/03/2026</a></td></tr>\n"
+        '        <tr><td><a href="https://www.cbm.df.gov.br/pomed_regras.pdf">'
+        "Regra POMED CBMDF</a></td></tr>\n"
+        '        <tr><td><a href="https://evil.example.com/malicioso.pdf">'
+        "Link Externo Não Oficial</a></td></tr>\n"
+        "      </table>\n"
+        "    </body></html>\n    "
+    )
     html_file = tmp_path / "f13.html"
     html_file.write_text(html_sample, encoding="utf-8")
     manifest_out = tmp_path / "f13_manifest.json"

@@ -1,6 +1,8 @@
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 from rag.legacy.benchmark import read_jsonl, validate_cases
 from rag.legacy.experimental import Corpus
 from scripts.eval.build_golden_set import build
@@ -8,6 +10,7 @@ from scripts.eval.build_golden_set import build
 ROOT = Path(__file__).resolve().parents[3]
 
 
+@pytest.mark.dvc
 def test_golden_is_synthetic_draft_stratified_and_disjoint() -> None:
     supplement = ROOT / "data/raw/complementares/chunks.jsonl"
     corpus = Corpus.load(ROOT / "data/corpus/experimental", supplement)

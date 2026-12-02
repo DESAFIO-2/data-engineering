@@ -16,8 +16,8 @@
       "sha256": "f6223b4aeb42248346d3e844ef95cb230fb981ff8256070fd3bb528e2a7daafb"
     },
     "report.json": {
-      "bytes": 1384,
-      "sha256": "ae17b4938226808d9941d0d72d24d3157d33797f5a39f21925c03dc359e176f5"
+      "bytes": 1387,
+      "sha256": "42aea719249711a0fba25e26eb03312b3baa06dfe366cf3738c8816097420786"
     },
     "review-log.jsonl": {
       "bytes": 388183,
@@ -29,7 +29,7 @@
   "restoration": {
     "corpus_fingerprint": "3b320bf22363827d2899035a7101484394c6edf943cb72522fbfb3ff7a67a57c",
     "method": "chunk/occurrence and provenance equality against archived export; index ID/content verification",
-    "source_path": "data/curation/revisao-corpus-v1.json",
+    "source_path": "data/curation/v1/revisao-corpus-v1.json",
     "source_sha256": "cadbb6802b848b27bb9386339611e6e6aed1c9c3b9b254b2a05a8eb092a47881"
   },
   "review_status": "approved",
