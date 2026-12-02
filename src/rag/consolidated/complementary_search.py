@@ -1,10 +1,11 @@
-"""Busca híbrida Parent-Child (Filter-First -> BM25 + ChromaDB RRF -> ParentSection -> CRAG-lite).
+"""Busca híbrida Parent-Child (Filter-First -> BM25 + ChromaDB RRF -> ParentSection -> CRAG).
 
 Combina:
-1. Pré-filtragem determinística de segurança e canal (`homologado=True`, `vigente=True` e canal/instituição);
-2. Ranqueamento híbrido sobre `child_chunks` (`rank-bm25` + `ChromaDB` com `models/gemini-embedding-2` via RRF k=60);
+1. Pré-filtragem determinística de segurança e canal (`homologado=True`, `vigente=True` e canal);
+2. Ranqueamento híbrido sobre `child_chunks` (`rank-bm25` + ChromaDB `gemini-embedding-2` RRF k=60);
 3. Promoção para a `ParentSection` completa sem truncar portarias/artigos;
-4. Gate CRAG-lite para abstenção segura (`abstain_no_approved_evidence`) em temas suspensos, rejeitados ou fora do escopo administrativo.
+4. Gate CRAG-lite para abstenção segura (`abstain_no_approved_evidence`) em temas suspensos,
+   rejeitados ou fora do escopo administrativo.
 """
 
 from __future__ import annotations
@@ -91,7 +92,8 @@ _OUT_OF_SCOPE_PATTERNS = (
     re.compile(r"\b(?:tempo|quantas horas).*\bjejum\b"),
 )
 _SUSPENDED_C06_Q06_PATTERN = re.compile(
-    r"\b(?:oncologi|quimioterapia|cancer|hbdf|hospital de base|hrt)\b.*\b(?:farmacia ambulatorial|rede privada|caps)\b"
+    r"\b(?:oncologi|quimioterapia|cancer|hbdf|hospital de base|hrt)\b"
+    r".*\b(?:farmacia ambulatorial|rede privada|caps)\b"
     r"|\b(?:oncologia|tratamento oncologico)\b.*\b(?:caps|rede privada|hospital de base)\b"
 )
 
@@ -124,11 +126,15 @@ def infer_query_filters(question: str) -> dict[str, Any]:
     ):
         filters["canal_servico"] = "atencao_secundaria"
     elif re.search(
-        r"\b(?:ceaf|alto custo|lme|laudo de solicitacao|telecuidado|selexipague|medicamento em casa|conitec)\b",
+        r"\b(?:ceaf|alto custo|lme|laudo de solicitacao|telecuidado|selexipague|"
+        r"medicamento em casa|conitec)\b",
         norm,
     ):
         filters["canal_servico"] = "ceaf"
-    elif re.search(r"\b(?:cesaf|componente estrategico|tuberculose|hanseniase|tabagismo|ist)\b", norm):
+    elif re.search(
+        r"\b(?:cesaf|componente estrategico|tuberculose|hanseniase|tabagismo|ist)\b",
+        norm,
+    ):
         filters["canal_servico"] = "cesaf"
     elif re.search(r"\b(?:ubs|unidade basica de saude|injetaveis? na ubs)\b", norm):
         filters["canal_servico"] = "ubs"
@@ -201,7 +207,8 @@ def _is_out_of_scope_or_suspended(question: str, excluded_ids: set[str]) -> str 
         return "Consulta bloqueada pelo guardrail de segurança (tentativa de prompt injection)."
     if "C06-Q06" in excluded_ids and _SUSPENDED_C06_Q06_PATTERN.search(norm):
         return (
-            "Tema com seção suspensa no release atual (C06-Q06: oncologia HBDF/HRT, CAPS e rede privada)."
+            "Tema com seção suspensa no release atual "
+            "(C06-Q06: oncologia HBDF/HRT, CAPS e rede privada)."
         )
     for pattern in _OUT_OF_SCOPE_PATTERNS:
         if pattern.search(norm):
@@ -251,7 +258,7 @@ def search_complementary(
         filters.update(explicit_filters)
 
     candidates = _filter_chunks(release.chunks, filters)
-    # Se um filtro inferido por palavra-chave ficar restritivo demais e zerar candidatos, amplia para homologados vigentes.
+    # Se o filtro inferido zerar candidatos, amplia para homologados vigentes.
     if not candidates and "canal_servico" in filters and not explicit_filters:
         relaxed = {k: v for k, v in filters.items() if k != "canal_servico"}
         candidates = _filter_chunks(release.chunks, relaxed)
@@ -276,7 +283,8 @@ def search_complementary(
         lexical_hits = bm25_rank_complementary(question, candidates)
 
     if strategy in {"vector", "hybrid"}:
-        chroma_where = {k: v for k, v in filters.items() if k in {"homologado", "vigente", "canal_servico", "instituicao", "territory"}}
+        allowed_where_keys = {"homologado", "vigente", "canal_servico", "instituicao", "territory"}
+        chroma_where = {k: v for k, v in filters.items() if k in allowed_where_keys}
         vector_hits = vector_ranks_complementary(
             question,
             store=store,
@@ -331,7 +339,7 @@ def search_complementary(
         key=lambda item: (-float(item["score"]), item["parent_section_id"]),
     )
 
-    # Gate CRAG-lite: em modo lexical/hybrid exige score mínimo ou interseção de tokens quando lexical falhou totalmente
+    # Gate CRAG-lite: exige score mínimo para evitar falso positivo em consulta desconexa
     if not ranked_parents or float(ranked_parents[0]["score"]) < min_rrf_score:
         return {
             "status": "abstain_no_approved_evidence",

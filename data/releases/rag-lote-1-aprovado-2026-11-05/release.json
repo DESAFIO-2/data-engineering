@@ -18,7 +18,7 @@
   "quality_report": "quality_report.json",
   "release_version": "rag-lote-1-aprovado-2026-11-05",
   "review": {
-    "record_path": "data/curation/rag_lote_1_review.json",
+    "record_path": "data/curation/rag-lote-1/rag_lote_1_review.json",
     "record_sha256": "5f80540785ff4ad7b3acb6ef07a3d9ae834fbe9d577525ae00206cbd8be40c35",
     "review_date": "2026-11-05",
     "reviewer": "Jhiovana",

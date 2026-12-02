@@ -66,6 +66,7 @@ def test_validated_vector_reuse_checks_primary_texts(monkeypatch: pytest.MonkeyP
         experimental_cli.open_validated_vectors(current, Path("."), "fake", object())
 
 
+@pytest.mark.dvc
 def test_validated_chat_loads_consolidated_corpus_and_syncs_at_startup(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

@@ -173,6 +173,7 @@ def test_legitimate_pharmaceutical_queries_are_not_blocked(question: str) -> Non
     assert not matches_prompt_injection(question)
 
 
+@pytest.mark.dvc
 def test_v5_catalog_presentations_have_zero_guardrail_false_positives() -> None:
     release = ConsolidatedRelease.load(
         ROOT / "data/releases/corpus-consolidado-v5-aprovado-2026-11-10"

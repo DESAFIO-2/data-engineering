@@ -6,7 +6,7 @@
   "limitations": [],
   "occurrences": 2115,
   "primary_chunks": 2620,
-  "restored_from": "data/curation/revisao-corpus-v1.json",
+  "restored_from": "data/curation/v1/revisao-corpus-v1.json",
   "review_log_entries": 450,
   "review_status": "approved",
   "schema_version": "consolidated-v2",

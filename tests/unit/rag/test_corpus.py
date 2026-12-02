@@ -90,6 +90,7 @@ def test_farmacia_popular_heading_is_separate_from_medicine_and_supply() -> None
     assert fields("absorvente higiênico") == ("absorvente higiênico", None, None)
 
 
+@pytest.mark.dvc
 def test_frozen_corpus_has_full_primary_reme_sequence_and_provenance() -> None:
     corpus = Corpus.load(ROOT / "data/corpus/experimental")
     counts = Counter(row["source"]["source_id"] for row in corpus.occurrences)

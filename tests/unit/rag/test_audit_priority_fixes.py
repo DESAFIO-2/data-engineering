@@ -704,6 +704,7 @@ def test_cli_warns_on_legacy_release_and_routes_unpulled_dvc_cleanly(
     assert "dvc pull" in capsys.readouterr().err
 
 
+@pytest.mark.dvc
 def test_week3_compare_accepts_crlf_files_against_lf_hashes(
     tmp_path: Path, monkeypatch: Any
 ) -> None:

@@ -74,7 +74,8 @@ class ComplementaryRelease:
             "domain_review_sha256": review_path,
         }
         for key, artifact_path in expected_hashes.items():
-            actual_hash = sha256(artifact_path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+            raw_bytes = artifact_path.read_text(encoding="utf-8").encode("utf-8")
+            actual_hash = sha256(raw_bytes).hexdigest()
             if artifacts.get(key) != actual_hash:
                 raise ValueError(f"Hash divergente para {artifact_path.name} ({key})")
 
@@ -86,7 +87,10 @@ class ComplementaryRelease:
         excluded_ids = {str(item["section_id"]) for item in exclusions}
         for parent in parents:
             if parent["section_id"] in excluded_ids:
-                raise ValueError(f"Seção excluída/suspensa vazou para parent_sections: {parent['section_id']}")
+                raise ValueError(
+                    "Seção excluída/suspensa vazou para parent_sections: "
+                    f"{parent['section_id']}"
+                )
             if parent.get("review_status") not in {"approved", "corrected"}:
                 raise ValueError(f"Seção não homologada em parent_sections: {parent['section_id']}")
         for chunk in chunks:
@@ -218,7 +222,8 @@ def build_complementary_index(
                     r"(?:per day limit exceeded|daily quota|requests per day)", str(exc), re.I
                 ):
                     raise RuntimeError(
-                        "Cota diária de embeddings esgotada; índice parcial preservado para retomada"
+                        "Cota diária de embeddings esgotada; índice parcial "
+                        "preservado para retomada"
                     ) from exc
                 if attempt == 5 or not re.search(
                     r"429|RESOURCE_EXHAUSTED|503|UNAVAILABLE|500|INTERNAL", str(exc), re.I
@@ -309,7 +314,7 @@ def vector_ranks_complementary(
     where_filters: dict[str, Any] | None = None,
     vec_k: int = 25,
 ) -> list[tuple[str, float]]:
-    """Executa busca vetorial filtrada no ChromaDB e retorna lista ordenada de `(chunk_id, distance)`."""
+    """Executa busca vetorial filtrada no ChromaDB, ordenando `(chunk_id, distance)`."""
     if not allowed_ids:
         return []
     k = min(max(vec_k, 1), max(len(allowed_ids), 1))
