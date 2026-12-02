@@ -263,3 +263,159 @@ def test_common_name_shows_documented_salts_without_merging_forms(
     state = chat.ConversationState()
     state.resolve("losartana", corpus[0])
     assert "losartana" in state.resolve("Planaltina", corpus[0])
+
+
+def test_compatible_product_handles_spray_susp_oral_and_plus_spacing(tmp_path) -> None:
+    from rag.consolidated import ConsolidatedRelease
+    from rag.consolidated.live import compatible_product
+
+    release = ConsolidatedRelease(
+        folder=tmp_path,
+        manifest={},
+        catalog=[],
+        occurrences=[
+            {
+                "medicine_id": "m-salb",
+                "source": {"source_id": "F03"},
+                "source_code": "5289",
+            },
+            {
+                "medicine_id": "m-amox-susp",
+                "source": {"source_id": "F03"},
+                "source_code": "90702",
+            },
+            {
+                "medicine_id": "m-amox-comp",
+                "source": {"source_id": "F03"},
+                "source_code": "90703",
+            },
+        ],
+        evidence=[],
+        fingerprint="fp-offline",
+    )
+    salbutamol = {
+        "medicine_id": "m-salb",
+        "active_ingredient": "sulfato de salbutamol",
+        "aliases": ["salbutamol (sulfato)"],
+        "form": "spray ou aerossol para inalação oral",
+        "form_kind": "alternatives",
+        "strength": "100 mcg/dose",
+        "release_characteristic": None,
+    }
+    amox_susp = {
+        "medicine_id": "m-amox-susp",
+        "active_ingredient": "amoxicilina + clavulanato de potássio",
+        "aliases": [],
+        "form": "pó para suspensão oral",
+        "form_kind": "form",
+        "strength": "50 mg/mL + 12,5 mg/mL (frasco 75 ou 100 mL)",
+        "release_characteristic": None,
+    }
+    amox_comp = {
+        "medicine_id": "m-amox-comp",
+        "active_ingredient": "amoxicilina + clavulanato de potássio",
+        "aliases": [],
+        "form": "comprimido revestido",
+        "form_kind": "form",
+        "strength": "500 mg + 125 mg",
+        "release_characteristic": None,
+    }
+    assert compatible_product(
+        salbutamol,
+        "5289",
+        "SALBUTAMOL (SULFATO) SPRAY OU AEROSSOL PARA INALAÇÃO ORAL 100 MCG/DOSE",
+        release,
+    )
+    assert not compatible_product(
+        salbutamol,
+        "5289",
+        "SALBUTAMOL + BROMETO SPRAY OU AEROSSOL PARA INALAÇÃO ORAL 100 MCG/DOSE",
+        release,
+    )
+    assert compatible_product(
+        amox_susp,
+        "90702",
+        "AMOXICILINA + CLAVULANATO DE POTASSIO PO P/ SUSP ORAL 50 MG/ML + 12,5 MG/ML",
+        release,
+    )
+    assert compatible_product(
+        amox_comp,
+        "90703",
+        "AMOXICILINA + CLAVULANATO DE POTASSIO COMPRIMIDO REVESTIDO 500MG +125MG",
+        release,
+    )
+    assert not compatible_product(
+        amox_comp,
+        "90703",
+        "AMOXICILINA COMPRIMIDO REVESTIDO 500MG",
+        release,
+    )
+
+
+def test_lookup_stock_uses_panel_extracted_at_for_dated_zero_stock(
+    tmp_path, monkeypatch
+) -> None:
+    import rag.consolidated.live as live
+    from rag.consolidated import ConsolidatedRelease
+
+    monkeypatch.setattr(live, "ROOT", tmp_path)
+    release = ConsolidatedRelease(
+        folder=tmp_path,
+        manifest={},
+        catalog=[],
+        occurrences=[],
+        evidence=[],
+        fingerprint="fp-zero",
+    )
+    med = {
+        "medicine_id": "med-met-500",
+        "active_ingredient": "cloridrato de metformina",
+        "aliases": ["metformina"],
+        "form": "comprimido",
+        "form_kind": "form",
+        "strength": "500 mg",
+        "release_characteristic": None,
+    }
+    zero_rows = [
+        {
+            "i_cod_produto": "90224",
+            "i_desc_produto": "METFORMINA COMPRIMIDO 500 MG",
+            "i_desc_local_estoque": "FARMACIA - UBS 1 PLANALTINA",
+            "i_desc_radf": "Planaltina",
+            "cnes": "1001",
+            "i_qtd_rede": 0,
+            "data_extracao": None,
+        }
+    ]
+
+    class MetaClient:
+        def discover_ubs_products(self, name: str) -> list[dict[str, str]]:
+            return [{"i_cod_produto": "90224", "i_desc_produto": "METFORMINA COMPRIMIDO 500 MG"}]
+
+        def fetch(self, panel, **kwargs):
+            if panel.entity == live.UBS.entity:
+                return zero_rows
+            return []
+
+        def fetch_ubs_panel_metadata(self) -> dict[str, str]:
+            return {"data_extracao_utc": "2026-12-01T16:16:10.947000+00:00"}
+
+    monkeypatch.setattr(live, "InfoSaudeLiveClient", MetaClient)
+    dated_reply = live.lookup_stock(med, release, "Planaltina")
+    assert "Não há saldo positivo datado no painel UBS em Planaltina" in dated_reply
+    assert "01/12/2026 13:16 BRT" in dated_reply
+
+    class NoMetaClient:
+        def discover_ubs_products(self, name: str) -> list[dict[str, str]]:
+            return [{"i_cod_produto": "90224", "i_desc_produto": "METFORMINA COMPRIMIDO 500 MG"}]
+
+        def fetch(self, panel, **kwargs):
+            if panel.entity == live.UBS.entity:
+                return zero_rows
+            return []
+
+    (tmp_path / "data/gold/stock_queries/med-met-500.json").unlink()
+    monkeypatch.setattr(live, "InfoSaudeLiveClient", NoMetaClient)
+    undated_reply = live.lookup_stock(med, release, "Planaltina")
+    assert "registros sem data de extração" in undated_reply
+    assert "não confirmam a posição de hoje" in undated_reply

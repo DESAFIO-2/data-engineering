@@ -14,6 +14,12 @@ logger = logging.getLogger(__name__)
 
 
 def _parse_reference_datetime(value: Any, fallback: datetime) -> datetime:
+    if (
+        isinstance(value, int | float)
+        and not isinstance(value, bool)
+        and value > 1_000_000_000_000
+    ):
+        return datetime.fromtimestamp(float(value) / 1000.0, tz=UTC)
     if isinstance(value, str) and value.strip():
         raw = value.strip().replace("Z", "+00:00")
         for candidate in (raw, raw.replace(" ", "T")):
@@ -84,10 +90,16 @@ def persist_live_stock_history(
             "fetched_at_utc": fetched_at_utc,
         },
     )
+    panel_meta = result.get("ubs_panel_metadata")
+    panel_extracted_at = result.get("ubs_panel_extracted_at") or (
+        panel_meta.get("data_extracao_utc") if isinstance(panel_meta, dict) else None
+    )
+    ubs_fallback_dt = _parse_reference_datetime(panel_extracted_at, fallback_dt)
     saved = 0
     for row in result.get("ubs_stock", []):
         pharmacy = str(
-            row.get("i_desc_estabelecimento")
+            row.get("i_desc_local_estoque")
+            or row.get("i_desc_estabelecimento")
             or row.get("i_desc_unidade")
             or row.get("i_desc_radf")
             or ""
@@ -95,7 +107,7 @@ def persist_live_stock_history(
         qty = _to_non_negative_int(row.get("i_qtd_rede"))
         if not pharmacy or qty is None:
             continue
-        ref_dt = _parse_reference_datetime(row.get("data_extracao"), fallback_dt)
+        ref_dt = _parse_reference_datetime(row.get("data_extracao"), ubs_fallback_dt)
         repo.save_silver_snapshot(
             {
                 "id_medicamento": medicine_id,

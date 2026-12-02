@@ -40,7 +40,7 @@ def source_codes(medicine: dict[str, Any], release: ConsolidatedRelease) -> set[
 def compatible_product(
     medicine: dict[str, Any], code: str, description: str, release: ConsolidatedRelease
 ) -> bool:
-    query = normalize(description)
+    query = re.sub(r"\s*\+\s*", " + ", normalize(description))
     if is_form_absent(medicine):
         return False
     codes = source_codes(medicine, release)
@@ -48,7 +48,9 @@ def compatible_product(
         return False
     # Compare full ingredient prefix. An association never becomes monotherapy.
     prefix = re.split(
-        r"\b(?:comprimido|capsula|solucao|suspensao|po|creme|pomada|gel)\b|\d", query
+        r"\b(?:comprimido|capsula|solucao|suspensao|po|creme|pomada|gel"
+        r"|spray|aerossol|xarope|colirio|supositorio|granulado|pasta)\b|\d",
+        query,
     )[0]
 
     def tokens(value: str) -> set[str]:
@@ -59,11 +61,14 @@ def compatible_product(
         for cand in (medicine["active_ingredient"], *(medicine.get("aliases") or ()))
     ):
         return False
-    core = strength_core(medicine["strength"])
+    core = re.sub(r"\s*\+\s*", " + ", strength_core(medicine["strength"]))
     if not re.search(r"(?<![\w.,/])" + re.escape(core) + r"(?![\w.,/])", query):
         return False
     form_label = re.sub(r"\s*-\s*", " ", normalize(item_form_label(medicine)))
     query_no_hyphen = re.sub(r"\s*-\s*", " ", query)
+    query_no_hyphen = re.sub(r"\bp/", "para ", query_no_hyphen)
+    query_no_hyphen = re.sub(r"\bsusp\b\.?", "suspensao", query_no_hyphen)
+    query_no_hyphen = " ".join(query_no_hyphen.split())
     if form_label not in query_no_hyphen:
         return False
     modified = any(term in query for term in ("prolongada", "modificada", "retard"))
@@ -180,6 +185,10 @@ def lookup_stock(
             )
         ]
         pairs = {(str(r["i_cod_produto"]), str(r["i_desc_produto"])) for r in ubs_rows}
+        previous_meta = previous.get("ubs_panel_metadata")
+        previous_extracted_at = previous.get("ubs_panel_extracted_at") or (
+            previous_meta.get("data_extracao_utc") if isinstance(previous_meta, dict) else None
+        )
         cached_result = {
             "ubs_stock": ubs_rows,
             "ubs_products": [
@@ -197,6 +206,7 @@ def lookup_stock(
             ],
             "ubs_fetched_at": previous["fetched_at_utc"],
             "ceaf_fetched_at": previous["fetched_at_utc"],
+            "ubs_panel_extracted_at": previous_extracted_at,
         }
     catalog: list[dict[str, Any]] = []
     try:
@@ -225,6 +235,17 @@ def lookup_stock(
                 for r in result["ubs_stock"]
             ):
                 raise ValueError("Resposta UBS diverge do produto validado")
+            ubs_meta_fn = getattr(client, "fetch_ubs_panel_metadata", None)
+            if callable(ubs_meta_fn) and (
+                not result["ubs_stock"]
+                or any(r.get("data_extracao") is None for r in result["ubs_stock"])
+            ):
+                try:
+                    meta = ubs_meta_fn()
+                    if isinstance(meta, dict) and meta.get("data_extracao_utc"):
+                        result["ubs_panel_extracted_at"] = meta["data_extracao_utc"]
+                except (ValueError, KeyError, IndexError, TypeError, OSError):
+                    pass
         elif len(matching) > 1:
             warnings.append(
                 "Mais de um código UBS corresponde aos dados informados; "
@@ -264,6 +285,7 @@ def lookup_stock(
             result[channel + "_stock"] = cached_result.get(channel + "_stock", [])
             if channel == "ubs":
                 result["ubs_products"] = cached_result.get("ubs_products", [])
+                result["ubs_panel_extracted_at"] = cached_result.get("ubs_panel_extracted_at")
             result[channel + "_fetched_at"] = cached_result.get(channel + "_fetched_at")
         else:
             result[channel + "_fetched_at"] = now
@@ -299,19 +321,30 @@ def lookup_stock(
             regional = [
                 r for r in rows if normalize(str(r.get("i_desc_radf", ""))) == normalize(region)
             ]
-            if regional and not any(r.get("data_extracao") for r in regional):
-                numeric = [
-                    r["i_qtd_rede"]
-                    for r in regional
-                    if isinstance(r.get("i_qtd_rede"), (int, float))
-                ]
+            panel_extracted_at = result.get("ubs_panel_extracted_at")
+            has_panel_date = bool(
+                panel_extracted_at and _timestamp(panel_extracted_at) is not None
+            )
+            numeric = [
+                r["i_qtd_rede"]
+                for r in regional
+                if isinstance(r.get("i_qtd_rede"), int | float)
+            ]
+            all_zero = (
+                bool(numeric)
+                and len(numeric) == len(regional)
+                and all(n == 0 for n in numeric)
+            )
+            if (
+                regional
+                and not any(r.get("data_extracao") for r in regional)
+                and not (has_panel_date and all_zero)
+            ):
                 lines.append(
                     f"UBS de {region}: {len(regional)} registros sem data de extração. "
                     + (
                         "Os saldos informados são zero, mas não confirmam a posição de hoje."
-                        if numeric
-                        and len(numeric) == len(regional)
-                        and all(n == 0 for n in numeric)
+                        if all_zero
                         else "Não posso confirmar disponibilidade atual a partir desses registros."
                     )
                 )
@@ -319,7 +352,11 @@ def lookup_stock(
             else:
                 lines.append(
                     stock_reply_for_product(
-                        "", result, (str(row["i_cod_produto"]), row["i_desc_produto"]), region
+                        "",
+                        result,
+                        (str(row["i_cod_produto"]), row["i_desc_produto"]),
+                        region,
+                        panel_extracted_at=panel_extracted_at,
                     )
                 )
     elif "ubs" not in failed and result.get("ubs_products"):

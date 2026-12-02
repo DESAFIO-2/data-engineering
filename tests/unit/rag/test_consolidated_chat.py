@@ -443,3 +443,69 @@ def test_stock_balances_are_not_sent_to_generation(
     )
     assert "123456789" not in str(prompts)
     assert "Consulta UBS respondida separadamente" in str(prompts)
+
+
+def test_lookup_stock_preserves_panel_metadata_when_live_ubs_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import rag.consolidated.live as live
+
+    monkeypatch.setattr(live, "ROOT", tmp_path)
+    snap_path = tmp_path / "data/gold/infosaude_live_snapshot.json"
+    snap_path.parent.mkdir(parents=True, exist_ok=True)
+    snap_path.write_text(
+        json.dumps(
+            {
+                "fetched_at_utc": "2026-12-01T17:00:00+00:00",
+                "sources": {
+                    "ubs": UBS.source_url,
+                    "ceaf": "https://info.saude.df.gov.br/ceaf/",
+                },
+                "locations": [],
+                "ceaf_stock": [],
+                "ubs_panel_metadata": {"data_extracao_utc": "2026-12-01T16:16:10.947000+00:00"},
+                "ubs_stock": [
+                    {
+                        "i_cod_produto": "90224",
+                        "i_desc_produto": "METFORMINA COMPRIMIDO 500 MG",
+                        "i_desc_local_estoque": "FARMACIA - UBS 1 SAMAMBAIA",
+                        "i_desc_radf": "Samambaia",
+                        "cnes": "2645513",
+                        "i_qtd_rede": 0,
+                        "data_extracao": None,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    class FailingClient:
+        def discover_ubs_products(self, name: str) -> list[dict[str, Any]]:
+            raise RuntimeError("offline")
+
+        def fetch(self, panel: Any, **kwargs: Any) -> list[dict[str, Any]]:
+            raise RuntimeError("offline")
+
+    monkeypatch.setattr(live, "InfoSaudeLiveClient", FailingClient)
+    release = ConsolidatedRelease(
+        folder=tmp_path,
+        manifest={},
+        catalog=[],
+        occurrences=[],
+        evidence=[],
+        fingerprint="fp-fallback",
+    )
+    med = {
+        "medicine_id": "med-met-500",
+        "active_ingredient": "cloridrato de metformina",
+        "aliases": ["metformina"],
+        "form": "comprimido",
+        "form_kind": "form",
+        "strength": "500 mg",
+        "release_characteristic": None,
+    }
+    reply = live.lookup_stock(med, release, "Samambaia")
+    assert "Consulta UBS indisponível" in reply
+    assert "Não há saldo positivo datado no painel UBS em Samambaia" in reply
+    assert "01/12/2026 13:16 BRT" in reply
