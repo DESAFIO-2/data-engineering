@@ -36,3 +36,7 @@ data/gold/*
 .DS_Store
 .docs/
 docs/guias/rag-v10/
+
+# Painéis HTML gerados localmente (regeneráveis via scripts)
+data/curation/**/painel-*.html
+docs/reports/**/painel-avaliacao*.html

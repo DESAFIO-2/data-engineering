@@ -83,5 +83,5 @@ Composição dos `50` casos inéditos: `11` `ranked` + `11` `exact_id` válidos 
 - Protocolo congelado: [`evals/datasets/pfpb_v1_protocol.json`](../../../evals/datasets/pfpb_v1_protocol.json)
 - Matriz consolidada JSON: [`evals/results/pfpb_v1_matrix.json`](../../../evals/results/pfpb_v1_matrix.json)
 - Diretórios oficiais gerados pelo runner:
-  - [`docs/reports/pfpb/dev-45b11f069f90c6ce/`](dev-45b11f069f90c6ce/painel-avaliacao.html) ([`relatorio.md`](dev-45b11f069f90c6ce/relatorio.md), [`matrix.json`](dev-45b11f069f90c6ce/matrix.json))
-  - [`docs/reports/pfpb/test-353c7a207d555e89/`](test-353c7a207d555e89/painel-avaliacao.html) ([`relatorio.md`](test-353c7a207d555e89/relatorio.md), [`matrix.json`](test-353c7a207d555e89/matrix.json))
+  - [`docs/reports/pfpb/dev-45b11f069f90c6ce/`](dev-45b11f069f90c6ce/) ([`relatorio.md`](dev-45b11f069f90c6ce/relatorio.md), [`matrix.json`](dev-45b11f069f90c6ce/matrix.json))
+  - [`docs/reports/pfpb/test-353c7a207d555e89/`](test-353c7a207d555e89/) ([`relatorio.md`](test-353c7a207d555e89/relatorio.md), [`matrix.json`](test-353c7a207d555e89/matrix.json))
